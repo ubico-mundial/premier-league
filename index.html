@@ -3,183 +3,273 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oficjalny Typer Premier League 2026/2027</title>
+    <title>Typer Premier League</title>
     <link rel="icon" type="image/jpeg" href="https://i.ibb.co/Qv1dF627/ubc.png">
-    <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@14.1.0/dist/twemoji.min.js" crossorigin="anonymous"></script>
+    
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('typerTheme');
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark-mode-init');
+            }
+        })();
+    </script>
+
     <style>
-        :root { --primary: #01c38d; --bg: #131927; --card: #1e2640; --text: #ffffff; --danger: #ff4a4a; }
-        body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; display: flex; flex-direction: column; align-items: center; }
-        .container { max-width: 650px; width: 100%; box-sizing: border-box; }
+        :root { 
+            --primary: #38003c; 
+            --accent: #00ff87; 
+            --bg: #f6f6f6; 
+            --card: #ffffff; 
+            --text: #333333; 
+            --danger: #ff4a4a; 
+            --text-light: #ffffff; 
+            --border: #e0e0e0;
+            --input-bg: #edf2f7;
+            --input-text: #333333;
+            
+            --exact-match: #28a745; 
+            --exact-text: #ffffff;
+            --winner-match: #ffc107; 
+            --winner-text: #000000;
+        }
+
+        body.dark-mode, html.dark-mode-init body {
+            --bg: #120014; 
+            --card: #1f1124; 
+            --text: #f6f6f6; 
+            --border: #4a2850;
+            --input-bg: #2d1830;
+            --input-text: #ffffff;
+            --exact-match: #1e7e34;
+            --winner-match: #d39e00;
+        }
+
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; display: flex; flex-direction: column; align-items: center; transition: background 0.3s, color 0.3s; }
+        .container { max-width: 900px; width: 100%; box-sizing: border-box; position: relative; }
         
-        .logo-container { text-align: center; margin-bottom: 10px; width: 100%; }
-        .logo-container img { max-width: 180px; width: 100%; height: auto; object-fit: contain; }
+        .theme-toggle { position: absolute; top: 15px; right: 15px; background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.4); color: var(--accent); padding: 8px 12px; border-radius: 20px; cursor: pointer; font-size: 14px; font-weight: bold; width: auto; margin: 0; }
+
+        h1, h2, h3 { text-align: center; color: var(--primary); margin-bottom: 5px; }
+        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3 { color: var(--accent); }
         
-        h1, h2 { text-align: center; color: var(--primary); margin-bottom: 5px; }
-        .group-header-active { background: #1a2238; color: var(--primary); font-weight: bold; padding: 12px; border-radius: 6px; margin: 15px 0; text-align: center; font-size: 18px; border: 2px solid var(--primary); }
-        .card { background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); margin-bottom: 20px; box-sizing: border-box; }
-        input, button { width: 100%; padding: 12px; margin-top: 10px; border-radius: 6px; border: none; box-sizing: border-box; }
-        input[type="text"] { background: #2a3558; color: white; font-size: 16px; text-align: center; }
-        button { background: var(--primary); color: var(--bg); font-weight: bold; cursor: pointer; font-size: 16px; }
-        button:disabled { background: #4a5568; color: #a0aec0; cursor: not-allowed; box-shadow: none !important; }
-        button:hover:not(:disabled) { opacity: 0.9; }
+        .header-banner { background: #38003c; color: var(--text-light); padding: 25px 20px 20px 20px; border-radius: 12px; text-align: center; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .header-banner h1 { color: var(--accent); margin: 0; font-size: 26px; }
+        
+        .site-logo {
+            max-width: 140px;
+            height: auto;
+            display: block;
+            margin: 12px auto 0;
+        }
+
+        .group-header-active { background: #38003c; color: var(--accent); font-weight: bold; padding: 12px; border-radius: 6px; margin: 15px 0; text-align: center; font-size: 18px; border: 2px solid var(--accent); }
+        .card { background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px; box-sizing: border-box; border: 1px solid var(--border); }
+        
+        input, button { width: 100%; padding: 12px; margin-top: 10px; border-radius: 6px; border: 1px solid #ccc; box-sizing: border-box; }
+        input[type="number"] { -moz-appearance: textfield; }
+        input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type="text"] { background: var(--card); color: var(--text); font-size: 16px; text-align: center; border: 2px solid var(--accent); }
+        button { background: #38003c; color: var(--accent); font-weight: bold; cursor: pointer; font-size: 16px; border: 1px solid var(--accent); }
+        .btn-change-nick { width: auto; padding: 4px 8px; font-size: 12px; display: inline-block; margin-left: 10px; background: transparent; color: var(--danger); border: 1px solid var(--danger); }
+        
+        #login-screen, #app-screen { display: none; }
         .hidden { display: none !important; }
         
-        #loading-screen { text-align: center; padding: 40px 20px; }
-        .spinner { border: 4px solid rgba(255,255,255,0.1); width: 42px; height: 42px; border-radius: 50%; border-left-color: var(--primary); animation: spin 1s linear infinite; margin: 20px auto; }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
-        .match-row { display: flex; align-items: center; justify-content: space-between; margin: 12px 0; padding-bottom: 8px; border-bottom: 1px solid #2a3558; }
-        .match-info { display: flex; flex-direction: column; width: 68%; }
-        .match-teams { font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-        .match-date { font-size: 11px; color: #8a99ad; margin-top: 3px; }
-        .locked-text { color: var(--danger); font-weight: bold; }
-        .submitted-text { color: var(--primary); font-weight: bold; }
+        .match-row { display: flex; align-items: center; justify-content: space-between; margin: 12px 0; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+        .match-info { display: flex; flex-direction: column; width: 65%; }
+        .match-teams { font-size: 14px; font-weight: bold; display: flex; align-items: center; gap: 6px; color: var(--text); flex-wrap: wrap; }
+        .team-logo { width: 22px; height: 22px; object-fit: contain; vertical-align: middle; }
+        .match-date { font-size: 11px; color: #888888; margin-top: 3px; }
+        
         .score-inputs { display: flex; gap: 8px; align-items: center; }
-        .score-inputs input { width: 42px; text-align: center; margin: 0; padding: 6px; background: #2a3558; color: white; border: none; border-radius: 4px; font-size: 16px; }
-        .score-inputs input:disabled { background: #131927; color: #6c7a9c; cursor: not-allowed; }
+        .score-inputs input { width: 42px; text-align: center; margin: 0; padding: 6px; background: var(--input-bg); color: var(--input-text); border: 1px solid var(--border); border-radius: 4px; font-size: 16px; font-weight: bold; }
         
-        .success-box { background: rgba(1, 195, 141, 0.1); border: 2px dashed var(--primary); color: var(--primary); text-align: center; padding: 15px; border-radius: 8px; margin-top: 25px; font-weight: bold; font-size: 16px; }
-        
-        img.emoji { height: 1.2em; width: 1.2em; margin: 0 .15em; vertical-align: -0.2em; }
-        
+        .progress-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; background: #38003c; padding: 8px; border-radius: 6px; margin-bottom: 15px; }
+        .progress-step { color: #fff; background: rgba(255,255,255,0.1); cursor: pointer; padding: 10px 6px; border-radius: 4px; text-align: center; font-size: 13px; font-weight: bold; box-sizing: border-box; }
+        .progress-step.active { color: #38003c; background: var(--accent); }
+
         .table-container { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; min-width: 1000px; }
-        th, td { padding: 12px 8px; text-align: center; border-bottom: 1px solid #2a3558; font-size: 12px; }
-        th { color: var(--primary); background: #1a2238; font-weight: 600; vertical-align: middle; }
-        .th-match-header { font-size: 12px; font-weight: bold; color: white; white-space: nowrap; min-width: 120px; text-align: center; letter-spacing: 0.5px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; white-space: nowrap; }
+        th, td { padding: 10px 6px; text-align: center; border: 1px solid var(--border); font-size: 12px; color: var(--text); }
+        th { color: var(--accent); background: #38003c; font-weight: 600; }
+        .table-logo-header { display: flex; align-items: center; justify-content: center; gap: 4px; margin-bottom: 2px; }
         
-        .cell-exact { background-color: #028a5a !important; color: white !important; font-weight: bold; } 
-        .cell-trend { background-color: #b8860b !important; color: white !important; font-weight: bold; } 
-        .cell-miss { background-color: #8b0000 !important; color: #ffcccc !important; } 
+        .tag-exact { background-color: var(--exact-match) !important; color: var(--exact-text) !important; font-weight: bold; }
+        .tag-winner { background-color: var(--winner-match) !important; color: var(--winner-text) !important; font-weight: bold; }
+        
+        .legend { display: flex; gap: 15px; justify-content: center; font-size: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+        .legend-box { width: 15px; height: 15px; display: inline-block; vertical-align: middle; border-radius: 3px; }
 
-        .leaderboard-table { min-width: 100% !important; }
-        .leaderboard-table th, .leaderboard-table td { padding: 10px; font-size: 14px; }
-        .leaderboard-row:nth-child(1) { background: rgba(255, 215, 0, 0.15); } 
-        .rank-badge { font-weight: bold; display: inline-block; width: 24px; height: 24px; line-height: 24px; border-radius: 50%; background: #2a3558; color: white; text-align: center; font-size: 12px; }
-        .leaderboard-row:nth-child(1) .rank-badge { background: #ffd700; color: #131927; }
-        .leaderboard-row:nth-child(2) .rank-badge { background: #c0c0c0; color: #131927; }
-        .leaderboard-row:nth-child(3) .rank-badge { background: #cd7f32; color: #131927; }
-        .stats-span { font-size: 11px; color: #8a99ad; margin-left: 5px; font-weight: normal; }
-
-        /* Kolumny po 5 kolejek w rzędzie */
-        .progress-bar { 
-            display: grid;
-            grid-template-columns: repeat(5, 1fr); 
-            gap: 6px; 
-            background: #1a2238; 
-            padding: 8px; 
-            border-radius: 6px; 
-            margin-bottom: 15px; 
-            box-sizing: border-box;
-        }
-        .progress-step { 
-            color: #6c7a9c;
-            background: #131927;
-            cursor: pointer; 
-            padding: 10px 4px; 
-            border-radius: 4px; 
-            transition: background 0.2s; 
-            text-align: center; 
-            font-size: 12px; 
-            font-weight: bold;
-        }
-        .progress-step:hover:not(.step-locked) { background: #2a3558; color: white; }
-        .progress-step.active { color: var(--bg); background: var(--primary); }
-        .progress-step.step-locked { color: #4a5568; background: #161c2e; cursor: not-allowed; opacity: 0.6; }
-
-        .table-filter-bar {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-        .filter-btn {
-            flex: 1;
-            background: #2a3558;
-            color: #a0aec0;
-            border: 2px solid transparent;
+        .chat-messages {
+            height: 220px;
+            overflow-y: auto;
+            border: 1px solid var(--border);
             padding: 10px;
-            font-size: 13px;
-            margin: 0;
+            border-radius: 6px;
+            background: var(--input-bg);
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
-        .filter-btn.active {
-            background: #1e2640;
-            color: var(--primary);
-            border-color: var(--primary);
+        .chat-msg { font-size: 13px; line-height: 1.4; word-break: break-word; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+        .chat-msg .nick { font-weight: bold; color: var(--accent); }
+        body:not(.dark-mode) .chat-msg .nick { color: #38003c; }
+        .chat-msg .time { font-size: 11px; color: #888; margin-right: 4px; }
+        .chat-input-container { display: flex; gap: 8px; position: relative; }
+        .chat-input-container input { margin-top: 0; text-align: left; border: 1px solid var(--border); }
+        .chat-input-container button { margin-top: 0; width: auto; white-space: nowrap; padding: 0 15px; }
+
+        .chat-img-emote {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+            vertical-align: middle;
+            display: inline-block;
+        }
+        .btn-emote-picker {
+            padding: 0 10px !important;
+            font-size: 18px;
+            background: var(--input-bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .emote-picker-popover {
+            position: absolute;
+            bottom: 50px;
+            right: 80px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border-radius: 8px;
+            padding: 10px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            z-index: 100;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+        .emote-picker-popover img {
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            object-fit: contain;
+            padding: 2px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        .emote-picker-popover img:hover {
+            background: var(--border);
         }
 
-        @media (min-width: 500px) {
-            .logo-container img { max-width: 240px; }
+        .live-score-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+        .live-score-item:last-child { border-bottom: none; }
+        .live-badge {
+            background: var(--danger);
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 10px;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <div class="logo-container">
-        <img src="https://i.ibb.co/Psxd4P4g/UBICO-MUNDIAL.jpg" alt="Logo Typera">
+    <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">🌙 Ciemny</button>
+
+    <div class="header-banner">
+        <h1>🏆 TYPER PREMIER LEAGUE ⚽</h1>
+        <img src="https://i.ibb.co/C57KQHMd/Gemini-Generated-Image-q7hzv3q7hzv3q7hz.png" alt="Logo Typera" class="site-logo">
     </div>
 
-    <h1>🏴󠁧󠁢󠁥󠁮󠁧󠁿 PREMIER LEAGUE 2026/2027 ⚽</h1>
-
-    <div id="loading-screen" class="card">
-        <h2 style="color: white; font-size: 18px;">Wczytywanie danych Typera...</h2>
-        <div class="spinner"></div>
-        <p style="color: #8a99ad; font-size: 12px; margin: 0;">Pobieramy najnowsze wyniki z bazy danych</p>
-    </div>
-
-    <div id="login-screen" class="card hidden">
+    <div id="login-screen" class="card">
         <h2>Wpisz swój Nick, aby wejść do gry:</h2>
-        <input type="text" id="nick-input" placeholder="np. Fabby...">
-        <button id="login-btn" onclick="loginUser()">Dołącz do Typera</button>
+        <input type="text" id="nick-input" placeholder="np. MójNick...">
+        <button onclick="loginUser()">Dołącz do Gry</button>
     </div>
 
-    <div id="app-screen" class="hidden">
+    <div id="app-screen">
         <div class="card">
-            <h3>Gracz: <span id="user-display" style="color:var(--primary)"></span></h3>
-            
+            <h3>Gracz: <span id="user-display" style="color:var(--accent)"></span>
+                <button class="btn-change-nick" onclick="logoutUser()">Zmień Nick</button>
+            </h3>
             <div class="progress-bar" id="steps-bar"></div>
-
             <div id="group-title" class="group-header-active"></div>
+            
             <div id="matches-list">Ładowanie meczów...</div>
+            
+            <button id="randomize-scores-btn" onclick="randomizeAllScores()" style="background:#5c2d91; color:white; margin-top:15px;">🎲 Losuj typy</button>
+            <button id="quick-save-btn" onclick="submitEntireRound()" style="background:#028a5a; color:white; margin-top:10px;">💾 Zapisz swoje typy</button>
+        </div>
 
-            <div id="submit-container">
-                <button id="submit-btn" onclick="submitCurrentGroup()" style="margin-top: 25px; font-size: 18px; box-shadow: 0 4px 10px rgba(1, 195, 141, 0.3);" disabled>
-                    Wypełnij wszystkie mecze tej kolejki
-                </button>
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <h3 style="margin: 0;">🔴 WYNIKI NA ŻYWO</h3>
+                <button onclick="loadLiveScoresFromAPI()" style="width: auto; padding: 4px 10px; font-size: 11px; margin-top: 0;">🔄 Odśwież</button>
+            </div>
+            <div id="live-scores-box" style="min-height: 50px; text-align: center; color: #888; font-size: 13px;">
+                Ładowanie aktualnych wyników...
             </div>
         </div>
 
         <div class="card">
-            <h2>📊 Szczegółowe Typy Graczy</h2>
-            
-            <div class="table-filter-bar">
-                <button class="filter-btn active" id="filter-btn-k14" onclick="setTableFilter('K14')">14. Kolejka</button>
-                <button class="filter-btn" id="filter-btn-k15" onclick="setTableFilter('K15')">15. Kolejka</button>
-                <button class="filter-btn" id="filter-btn-all" onclick="setTableFilter('ALL')">Wszystkie</button>
-            </div>
+            <h3>💬 CZAT SPOŁECZNOŚCI</h3>
+            <div id="chat-box" class="chat-messages">Ładowanie wiadomości...</div>
+            <div class="chat-input-container">
+                <input type="text" id="chat-input" placeholder="Napisz coś na czacie..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+                <button class="btn-emote-picker" onclick="toggleEmotePicker(event)">😀</button>
+                <button onclick="sendChatMessage()">Wyślij</button>
 
-            <button onclick="loadAllScores()" style="background:#2a3558; color:white; font-size:12px; padding:6px; margin-bottom:10px; width:auto;">🔄 Odśwież tabelę i punkty</button>
+                <div id="emote-picker" class="emote-picker-popover hidden"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>📊 PODGLĄD TYPÓW GRACZY</h3>
+            <p style="font-size: 12px; text-align: center; color: #888;">Typy innych pojawiają się dopiero po rozpoczęciu danego meczu. Wyniki aktualizują się automatycznie z API.</p>
+            <div class="legend">
+                <span><span class="legend-box" style="background:var(--exact-match)"></span> Dokładny wynik (60 pkt)</span>
+                <span><span class="legend-box" style="background:var(--winner-match)"></span> Trafiony zwycięzca (25 pkt)</span>
+            </div>
             <div class="table-container">
-                <table id="global-table">
-                    <thead id="table-head"></thead>
-                    <tbody id="table-body"></tbody>
+                <table id="all-predictions-table">
+                    <thead><tr id="all-preds-header"><th>Gracz</th></tr></thead>
+                    <tbody id="all-preds-body"><tr><td>Ładowanie typów...</td></tr></tbody>
                 </table>
             </div>
         </div>
 
         <div class="card">
-            <h2>🏆 Klasyfikacja Generalna Premier League</h2>
+            <h2>🏆 Klasyfikacja Generalna</h2>
+            <p style="font-size: 11px; text-align: center; color: #888; margin-top: -5px;">Pkt z meczów + Bonusy za zakończone kolejki (1. msc: +25)</p>
             <div class="table-container">
-                <table class="leaderboard-table">
+                <table>
                     <thead>
                         <tr>
-                            <th style="width: 60px;">Poz.</th>
+                            <th style="width: 50px;">Poz.</th>
                             <th style="text-align: left; padding-left: 15px;">Gracz</th>
-                            <th style="width: 100px;">Punkty</th>
+                            <th style="width: 80px;">Punkty</th>
                         </tr>
                     </thead>
                     <tbody id="leaderboard-body">
-                        <tr><td colspan="3">Obliczanie punktów...</td></tr>
+                        <tr><td colspan="3">Pobieranie wyników...</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -188,568 +278,871 @@
 </div>
 
 <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbwITEYeeJMhwBvCygn9f75aGAmkIfRL8XJV7erXPZYOj84GDMBXgWHLvut7rNXIBag4hA/exec";
-    const KEY_NAME = "sheet1"; 
+    const API_URL = "https://script.google.com/macros/s/AKfycbz66hvdvdCCe3r4QU97eiFZrBjryV3hCQgbKqhSsBVpWTAVrnXf1psf3z6uUZZOUlahpA/exec";
+    const GITHUB_LOGOS_URL = "https://raw.githubusercontent.com/ubico-mundial/premier-league/main/logos/";
 
-    // Kolejki wyświetlane w siatce po 5 kolumn w rzędzie
-    const groupsOrder = ["K14", "K15"];
-    const groupLabels = {
-        "K14": "14. KOLEJKA (5–6 grudnia 2026)",
-        "K15": "15. KOLEJKA (12–14 grudnia 2026)"
+    const EMOTES = {
+        ":smile:": "https://cdn-icons-png.flaticon.com/512/742/742751.png",
+        ":fire:": "https://cdn-icons-png.flaticon.com/512/785/785116.png",
+        ":trophy:": "https://cdn-icons-png.flaticon.com/512/3112/3112946.png",
+        ":ball:": "https://cdn-icons-png.flaticon.com/512/53/53283.png",
+        ":cry:": "https://cdn-icons-png.flaticon.com/512/742/742784.png",
+        ":thumbsup:": "https://cdn-icons-png.flaticon.com/512/889/889221.png",
+        "biblethump": "https://raw.githubusercontent.com/ubico-mundial/premier-league/main/emotki/biblethump.png",
+        "duckPls": "https://raw.githubusercontent.com/ubico-mundial/premier-league/main/emotki/duckPls.gif",
+        ":zjb:": "https://raw.githubusercontent.com/ubico-mundial/premier-league/main/emotki/KEKW.png",
+        "KEKW": "https://raw.githubusercontent.com/ubico-mundial/premier-league/main/emotki/KEKW2.gif",
+        "pogchamp": "https://raw.githubusercontent.com/ubico-mundial/premier-league/main/emotki/pogchamp.png",
+        "pogu": "https://raw.githubusercontent.com/ubico-mundial/premier-league/main/emotki/Pogchamp2.png",
+        "sadKEK": "https://raw.githubusercontent.com/ubico-mundial/premier-league/main/emotki/sadKEK.png",
+        "arsenal": GITHUB_LOGOS_URL + "england_arsenal_64x64.football-logos.cc.png",
+        "manu": GITHUB_LOGOS_URL + "england_manchester-united_64x64.football-logos.cc.png",
+        "Liverpool": GITHUB_LOGOS_URL + "england_liverpool_64x64.football-logos.cc.png",
+        "mancity": GITHUB_LOGOS_URL + "england_manchester-city_64x64.football-logos.cc.png",
+        "lufa77": "https://raw.githubusercontent.com/ubico-mundial/premier-league/main/emotki/lufa77.png",
+        "czeski": "https://raw.githubusercontent.com/ubico-mundial/premier-league/main/emotki/czeski.png"
     };
 
-    let currentGroupIndex = 0; 
-    let localDraftScores = {}; 
-    let existingDatabaseRows = [];
-    let currentTableFilter = "K14"; 
-
-    const teamFlags = {
-        "Chelsea": "🔵",
-        "Liverpool": "🔴",
-        "Aston Villa": "🟣",
-        "Crystal Palace": "🦅",
-        "AFC Bournemouth": "🍒",
-        "Hull City": "🐯",
-        "Leeds United": "⚪",
-        "Ipswich Town": "🚜",
-        "Manchester United": "👹",
-        "Coventry City": "💠",
-        "Nottingham Forest": "🌳",
-        "Brighton & Hove Albion": " seagulls",
-        "Brighton": "🐦",
-        "Brentford": "🐝",
-        "Manchester City": "🩵",
-        "Everton": "🍬",
-        "Fulham": "⬜",
-        "Newcastle United": "⚫",
-        "Sunderland": "🐈‍⬛",
-        "Tottenham Hotspur": "🐓",
-        "Arsenal": " cannon"
+    const TEAM_LOGOS = {
+        "Arsenal": GITHUB_LOGOS_URL + "england_arsenal_64x64.football-logos.cc.png",
+        "Arsenal FC": GITHUB_LOGOS_URL + "england_arsenal_64x64.football-logos.cc.png",
+        "Coventry City": GITHUB_LOGOS_URL + "england_coventry-city_64x64.football-logos.cc.png",
+        "Hull City": GITHUB_LOGOS_URL + "england_hull-city_64x64.football-logos.cc.png",
+        "Manchester United": GITHUB_LOGOS_URL + "england_manchester-united_64x64.football-logos.cc.png",
+        "Everton": GITHUB_LOGOS_URL + "england_everton_64x64.football-logos.cc.png",
+        "Everton FC": GITHUB_LOGOS_URL + "england_everton_64x64.football-logos.cc.png",
+        "Crystal Palace": GITHUB_LOGOS_URL + "england_crystal-palace_64x64.football-logos.cc.png",
+        "Ipswich Town": GITHUB_LOGOS_URL + "england_ipswich_64x64.football-logos.cc.png",
+        "Sunderland": GITHUB_LOGOS_URL + "england_sunderland_64x64.football-logos.cc.png",
+        "Sunderland AFC": GITHUB_LOGOS_URL + "england_sunderland_64x64.football-logos.cc.png",
+        "Nottingham Forest": GITHUB_LOGOS_URL + "england_nottingham-forest_64x64.football-logos.cc.png",
+        "Leeds United": GITHUB_LOGOS_URL + "england_leeds-united_64x64.football-logos.cc.png",
+        "Brentford": GITHUB_LOGOS_URL + "england_brentford_64x64.football-logos.cc.png",
+        "Brentford FC": GITHUB_LOGOS_URL + "england_brentford_64x64.football-logos.cc.png",
+        "Tottenham Hotspur": GITHUB_LOGOS_URL + "england_tottenham_64x64.football-logos.cc.png",
+        "Brighton": GITHUB_LOGOS_URL + "england_brighton_64x64.football-logos.cc.png",
+        "Brighton & Hove Albion": GITHUB_LOGOS_URL + "england_brighton_64x64.football-logos.cc.png",
+        "Aston Villa": GITHUB_LOGOS_URL + "england_aston-villa_64x64.football-logos.cc.png",
+        "Manchester City": GITHUB_LOGOS_URL + "england_manchester-city_64x64.football-logos.cc.png",
+        "AFC Bournemouth": GITHUB_LOGOS_URL + "england_bournemouth_64x64.football-logos.cc.png",
+        "Newcastle United": GITHUB_LOGOS_URL + "england_newcastle_64x64.football-logos.cc.png",
+        "Liverpool": GITHUB_LOGOS_URL + "england_liverpool_64x64.football-logos.cc.png",
+        "Liverpool FC": GITHUB_LOGOS_URL + "england_liverpool_64x64.football-logos.cc.png",
+        "Fulham": GITHUB_LOGOS_URL + "england_fulham_64x64.football-logos.cc.png",
+        "Fulham FC": GITHUB_LOGOS_URL + "england_fulham_64x64.football-logos.cc.png",
+        "Chelsea": GITHUB_LOGOS_URL + "england_chelsea_64x64.football-logos.cc.png",
+        "Chelsea FC": GITHUB_LOGOS_URL + "england_chelsea_64x64.football-logos.cc.png"
     };
 
-    function getTeamBadge(teamName) {
-        const cleanMap = {
-            "Chelsea": "🔵",
-            "Liverpool": "🔴",
-            "Aston Villa": "🟣",
-            "Crystal Palace": "🦅",
-            "AFC Bournemouth": "🍒",
-            "Hull City": "🐯",
-            "Leeds United": "⚪",
-            "Ipswich Town": "🚜",
-            "Manchester United": "👹",
-            "Coventry City": "💠",
-            "Nottingham Forest": "🌳",
-            "Brighton & Hove Albion": "🐦",
-            "Brentford": "🐝",
-            "Manchester City": "🩵",
-            "Everton": "🍬",
-            "Fulham": "⬜",
-            "Newcastle United": "⚫",
-            "Sunderland": "🐈‍⬛",
-            "Tottenham Hotspur": "🐓",
-            "Arsenal": "🔴"
-        };
-        return cleanMap[teamName] || "⚽";
+    function getTeamLogoHtml(teamName) {
+        if (!teamName) return "";
+        const cleanName = Object.keys(TEAM_LOGOS).find(k => teamName.toLowerCase().includes(k.toLowerCase())) || teamName;
+        const logoUrl = TEAM_LOGOS[cleanName];
+        if (!logoUrl) return "";
+        return `<img src="${logoUrl}" alt="${teamName}" title="${teamName}" class="team-logo" onerror="this.style.display='none'">`;
     }
 
-    const allMatches = [
-        // --- 14. KOLEJKA (5–6 grudnia 2026, CET) ---
-        { id: "PL14_1", group: "K14", dayLabel: "Sobota, 05.12", timeCET: "13:30", t1: "Chelsea", t2: "Liverpool", lock: "2026-12-05T13:30:00", score: "" },
-        { id: "PL14_2", group: "K14", dayLabel: "Sobota, 05.12", timeCET: "16:00", t1: "Aston Villa", t2: "Crystal Palace", lock: "2026-12-05T16:00:00", score: "" },
-        { id: "PL14_3", group: "K14", dayLabel: "Sobota, 05.12", timeCET: "16:00", t1: "AFC Bournemouth", t2: "Hull City", lock: "2026-12-05T16:00:00", score: "" },
-        { id: "PL14_4", group: "K14", dayLabel: "Sobota, 05.12", timeCET: "16:00", t1: "Leeds United", t2: "Ipswich Town", lock: "2026-12-05T16:00:00", score: "" },
-        { id: "PL14_5", group: "K14", dayLabel: "Sobota, 05.12", timeCET: "16:00", t1: "Manchester United", t2: "Coventry City", lock: "2026-12-05T16:00:00", score: "" },
-        { id: "PL14_6", group: "K14", dayLabel: "Sobota, 05.12", timeCET: "18:30", t1: "Nottingham Forest", t2: "Brighton & Hove Albion", lock: "2026-12-05T18:30:00", score: "" },
-        { id: "PL14_7", group: "K14", dayLabel: "Sobota, 05.12", timeCET: "21:00", t1: "Brentford", t2: "Manchester City", lock: "2026-12-05T21:00:00", score: "" },
-        { id: "PL14_8", group: "K14", dayLabel: "Niedziela, 06.12", timeCET: "15:00", t1: "Everton", t2: "Fulham", lock: "2026-12-06T15:00:00", score: "" },
-        { id: "PL14_9", group: "K14", dayLabel: "Niedziela, 06.12", timeCET: "15:00", t1: "Newcastle United", t2: "Sunderland", lock: "2026-12-06T15:00:00", score: "" },
-        { id: "PL14_10", group: "K14", dayLabel: "Niedziela, 06.12", timeCET: "17:30", t1: "Tottenham Hotspur", t2: "Arsenal", lock: "2026-12-06T17:30:00", score: "" },
+    const roundsOrder = ["Kolejka 1", "Kolejka 2", "Kolejka 3", "Kolejka 4", "Kolejka 5", "Kolejka 6", "Kolejka 7", "Kolejka 8", "Kolejka 9", "Kolejka 10", "Kolejka 11", "Kolejka 12", "Kolejka 13", "Kolejka 14", "Kolejka 15"];
+    let currentRoundIndex = 0; 
+    let localDraftScores = {}; 
+    let chatInterval = null;
 
-        // --- 15. KOLEJKA (12–14 grudnia 2026, CET) ---
-        { id: "PL15_1", group: "K15", dayLabel: "Sobota, 12.12", timeCET: "16:00", t1: "Fulham", t2: "Brentford", lock: "2026-12-12T16:00:00", score: "" },
-        { id: "PL15_2", group: "K15", dayLabel: "Sobota, 12.12", timeCET: "16:00", t1: "Ipswich Town", t2: "Newcastle United", lock: "2026-12-12T16:00:00", score: "" },
-        { id: "PL15_3", group: "K15", dayLabel: "Sobota, 12.12", timeCET: "16:00", t1: "Liverpool", t2: "Leeds United", lock: "2026-12-12T16:00:00", score: "" },
-        { id: "PL15_4", group: "K15", dayLabel: "Sobota, 12.12", timeCET: "18:30", t1: "Manchester City", t2: "Chelsea", lock: "2026-12-12T18:30:00", score: "" },
-        { id: "PL15_5", group: "K15", dayLabel: "Niedziela, 13.12", timeCET: "15:00", t1: "Arsenal", t2: "AFC Bournemouth", lock: "2026-12-13T15:00:00", score: "" },
-        { id: "PL15_6", group: "K15", dayLabel: "Niedziela, 13.12", timeCET: "15:00", t1: "Brighton & Hove Albion", t2: "Everton", lock: "2026-12-13T15:00:00", score: "" },
-        { id: "PL15_7", group: "K15", dayLabel: "Niedziela, 13.12", timeCET: "15:00", t1: "Sunderland", t2: "Nottingham Forest", lock: "2026-12-13T15:00:00", score: "" },
-        { id: "PL15_8", group: "K15", dayLabel: "Niedziela, 13.12", timeCET: "17:30", t1: "Coventry City", t2: "Aston Villa", lock: "2026-12-13T17:30:00", score: "" },
-        { id: "PL15_9", group: "K15", dayLabel: "Niedziela, 13.12", timeCET: "20:00", t1: "Crystal Palace", t2: "Manchester United", lock: "2026-12-13T20:00:00", score: "" },
-        { id: "PL15_10", group: "K15", dayLabel: "Poniedziałek, 14.12", timeCET: "21:00", t1: "Hull City", t2: "Tottenham Hotspur", lock: "2026-12-14T21:00:00", score: "" }
+    let allMatches = [
+        // KOLEJKA 1
+        { id: "M1_1", round: "Kolejka 1", t1: "Arsenal", t2: "Coventry City", lock: "2026-08-21T21:00:00", realScore: "3:0" },
+        { id: "M1_2", round: "Kolejka 1", t1: "Hull City", t2: "Manchester United", lock: "2026-08-22T13:30:00", realScore: "2:0" },
+        { id: "M1_3", round: "Kolejka 1", t1: "Everton", t2: "Crystal Palace", lock: "2026-08-22T16:00:00", realScore: "2:0" },
+        { id: "M1_4", round: "Kolejka 1", t1: "Ipswich Town", t2: "Sunderland", lock: "2026-08-22T16:00:00", realScore: "2:1" },
+        { id: "M1_5", round: "Kolejka 1", t1: "Nottingham Forest", t2: "Leeds United", lock: "2026-08-22T16:00:00", realScore: "0:1" },
+        { id: "M1_6", round: "Kolejka 1", t1: "Brentford", t2: "Tottenham Hotspur", lock: "2026-08-22T18:30:00", realScore: "3:0" },
+        { id: "M1_7", round: "Kolejka 1", t1: "Brighton", t2: "Aston Villa", lock: "2026-08-23T15:00:00", realScore: "4:0" },
+        { id: "M1_8", round: "Kolejka 1", t1: "Manchester City", t2: "AFC Bournemouth", lock: "2026-08-23T15:00:00", realScore: "2:1" },
+        { id: "M1_9", round: "Kolejka 1", t1: "Newcastle United", t2: "Liverpool", lock: "2026-08-23T17:30:00", realScore: "2:2" },
+        { id: "M1_10", round: "Kolejka 1", t1: "Fulham", t2: "Chelsea", lock: "2026-08-24T21:00:00", realScore: "2:3" },
+
+        // KOLEJKA 2
+        { id: "M2_1", round: "Kolejka 2", t1: "Crystal Palace", t2: "Manchester City", lock: "2026-08-28T21:00:00", realScore: "1:4" },
+        { id: "M2_2", round: "Kolejka 2", t1: "Liverpool", t2: "Nottingham Forest", lock: "2026-08-29T13:30:00", realScore: "2:2" },
+        { id: "M2_3", round: "Kolejka 2", t1: "AFC Bournemouth", t2: "Everton", lock: "2026-08-29T16:00:00", realScore: "1:1" },
+        { id: "M2_4", round: "Kolejka 2", t1: "Coventry City", t2: "Hull City", lock: "2026-08-29T16:00:00", realScore: "0:1" },
+        { id: "M2_5", round: "Kolejka 2", t1: "Tottenham Hotspur", t2: "Newcastle United", lock: "2026-08-29T18:30:00", realScore: "0:2" },
+        { id: "M2_6", round: "Kolejka 2", t1: "Chelsea", t2: "Brighton", lock: "2026-08-30T15:00:00", realScore: "4:3" },
+        { id: "M2_7", round: "Kolejka 2", t1: "Leeds United", t2: "Brentford", lock: "2026-08-30T15:00:00", realScore: "1:1" },
+        { id: "M2_8", round: "Kolejka 2", t1: "Sunderland", t2: "Fulham", lock: "2026-08-30T15:00:00", realScore: "1:0" },
+        { id: "M2_9", round: "Kolejka 2", t1: "Manchester United", t2: "Ipswich Town", lock: "2026-08-30T17:30:00", realScore: "5:2" },
+        { id: "M2_10", round: "Kolejka 2", t1: "Aston Villa", t2: "Arsenal", lock: "2026-08-31T21:00:00", realScore: "0:1" },
+
+        // KOLEJKA 3
+        { id: "M3_1", round: "Kolejka 3", t1: "Ipswich Town", t2: "Liverpool", lock: "2026-09-04T21:00:00", realScore: "0:2" },
+        { id: "M3_2", round: "Kolejka 3", t1: "Newcastle United", t2: "AFC Bournemouth", lock: "2026-09-05T13:30:00", realScore: "2:2" },
+        { id: "M3_3", round: "Kolejka 3", t1: "Brentford", t2: "Sunderland", lock: "2026-09-05T16:00:00", realScore: "1:1" },
+        { id: "M3_4", round: "Kolejka 3", t1: "Brighton", t2: "Leeds United", lock: "2026-09-05T16:00:00", realScore: "1:1" },
+        { id: "M3_5", round: "Kolejka 3", t1: "Fulham", t2: "Crystal Palace", lock: "2026-09-05T16:00:00", realScore: "2:3" },
+        { id: "M3_6", round: "Kolejka 3", t1: "Manchester City", t2: "Coventry City", lock: "2026-09-05T16:00:00", realScore: "1:0" },
+        { id: "M3_7", round: "Kolejka 3", t1: "Nottingham Forest", t2: "Tottenham Hotspur", lock: "2026-09-05T16:00:00", realScore: "0:0" },
+        { id: "M3_8", round: "Kolejka 3", t1: "Hull City", t2: "Aston Villa", lock: "2026-09-05T18:30:00", realScore: "0:0" },
+        { id: "M3_9", round: "Kolejka 3", t1: "Everton", t2: "Manchester United", lock: "2026-09-06T15:00:00", realScore: "2:2" },
+        { id: "M3_10", round: "Kolejka 3", t1: "Arsenal", t2: "Chelsea", lock: "2026-09-06T17:30:00", realScore: "2:1" },
+
+        // KOLEJKA 4
+        { id: "M4_1", round: "Kolejka 4", t1: "AFC Bournemouth", t2: "Brentford", lock: "2026-09-12T16:00:00", realScore: "2:2" },
+        { id: "M4_2", round: "Kolejka 4", t1: "Aston Villa", t2: "Nottingham Forest", lock: "2026-09-12T16:00:00", realScore: "1:2" },
+        { id: "M4_3", round: "Kolejka 4", t1: "Chelsea", t2: "Hull City", lock: "2026-09-12T16:00:00", realScore: "2:2" },
+        { id: "M4_4", round: "Kolejka 4", t1: "Crystal Palace", t2: "Ipswich Town", lock: "2026-09-12T16:00:00", realScore: "2:3" },
+        { id: "M4_5", round: "Kolejka 4", t1: "Liverpool", t2: "Fulham", lock: "2026-09-12T16:00:00", realScore: "0:0" },
+        { id: "M4_6", round: "Kolejka 4", t1: "Tottenham Hotspur", t2: "Everton", lock: "2026-09-12T18:30:00", realScore: "0:0" },
+        { id: "M4_7", round: "Kolejka 4", t1: "Sunderland", t2: "Arsenal", lock: "2026-09-12T21:00:00", realScore: "0:2" },
+        { id: "M4_8", round: "Kolejka 4", t1: "Coventry City", t2: "Brighton", lock: "2026-09-13T15:00:00", realScore: "0:5" },
+        { id: "M4_9", round: "Kolejka 4", t1: "Manchester United", t2: "Manchester City", lock: "2026-09-13T17:30:00", realScore: "0:1" },
+        { id: "M4_10", round: "Kolejka 4", t1: "Leeds United", t2: "Newcastle United", lock: "2026-09-14T21:00:00", realScore: "4:1" },
+
+        // KOLEJKA 5
+        { id: "M5_1", round: "Kolejka 5", t1: "Brentford", t2: "Chelsea", lock: "2026-09-18T21:00:00", realScore: "3:0" },
+        { id: "M5_2", round: "Kolejka 5", t1: "Tottenham Hotspur", t2: "Aston Villa", lock: "2026-09-19T13:30:00", realScore: "2:3" },
+        { id: "M5_3", round: "Kolejka 5", t1: "Brighton", t2: "Arsenal", lock: "2026-09-19T16:00:00", realScore: "3:0" },
+        { id: "M5_4", round: "Kolejka 5", t1: "Everton", t2: "Ipswich Town", lock: "2026-09-19T16:00:00", realScore: "1:0" },
+        { id: "M5_5", round: "Kolejka 5", t1: "Newcastle United", t2: "Hull City", lock: "2026-09-19T16:00:00", realScore: "2:1" },
+        { id: "M5_6", round: "Kolejka 5", t1: "Nottingham Forest", t2: "Coventry City", lock: "2026-09-19T18:30:00", realScore: "0:1" },
+        { id: "M5_7", round: "Kolejka 5", t1: "AFC Bournemouth", t2: "Liverpool", lock: "2026-09-20T15:00:00", realScore: "0:1" },
+        { id: "M5_8", round: "Kolejka 5", t1: "Leeds United", t2: "Crystal Palace", lock: "2026-09-20T15:00:00", realScore: "0:0" },
+        { id: "M5_9", round: "Kolejka 5", t1: "Manchester City", t2: "Sunderland", lock: "2026-09-20T15:00:00", realScore: "5:3" },
+        { id: "M5_10", round: "Kolejka 5", t1: "Fulham", t2: "Manchester United", lock: "2026-09-20T17:30:00", realScore: "1:1" },
+
+        // KOLEJKA 6
+        { id: "M6_1", round: "Kolejka 6", t1: "Arsenal", t2: "Leeds United", lock: "2026-10-10T13:30:00", realScore: "2:1" },
+        { id: "M6_2", round: "Kolejka 6", t1: "Aston Villa", t2: "Brentford", lock: "2026-10-10T16:00:00", realScore: "2:2" },
+        { id: "M6_3", round: "Kolejka 6", t1: "Chelsea", t2: "AFC Bournemouth", lock: "2026-10-10T16:00:00", realScore: "5:1" },
+        { id: "M6_4", round: "Kolejka 6", t1: "Ipswich Town", t2: "Fulham", lock: "2026-10-10T16:00:00", realScore: "2:1" },
+        { id: "M6_5", round: "Kolejka 6", t1: "Sunderland", t2: "Brighton", lock: "2026-10-10T16:00:00", realScore: "0:2" },
+        { id: "M6_6", round: "Kolejka 6", t1: "Manchester United", t2: "Tottenham Hotspur", lock: "2026-10-10T18:30:00", realScore: "1:1" },
+        { id: "M6_7", round: "Kolejka 6", t1: "Crystal Palace", t2: "Nottingham Forest", lock: "2026-10-11T15:00:00", realScore: "3:1" },
+        { id: "M6_8", round: "Kolejka 6", t1: "Hull City", t2: "Everton", lock: "2026-10-11T15:00:00", realScore: "2:2" },
+        { id: "M6_9", round: "Kolejka 6", t1: "Liverpool", t2: "Manchester City", lock: "2026-10-11T17:30:00", realScore: "0:3" },
+        { id: "M6_10", round: "Kolejka 6", t1: "Coventry City", t2: "Newcastle United", lock: "2026-10-12T21:00:00", realScore: "4:1" },
+
+        // KOLEJKA 7
+        { id: "M7_1", round: "Kolejka 7", t1: "Everton", t2: "Chelsea", lock: "2026-10-17T13:30:00", realScore: "0:2" },
+        { id: "M7_2", round: "Kolejka 7", t1: "Brentford", t2: "Liverpool", lock: "2026-10-17T16:00:00", realScore: "1:2" },
+        { id: "M7_3", round: "Kolejka 7", t1: "Fulham", t2: "Hull City", lock: "2026-10-17T16:00:00", realScore: "1:0" },
+        { id: "M7_4", round: "Kolejka 7", t1: "Manchester City", t2: "Ipswich Town", lock: "2026-10-17T16:00:00", realScore: "3:2" },
+        { id: "M7_5", round: "Kolejka 7", t1: "Newcastle United", t2: "Aston Villa", lock: "2026-10-17T18:30:00", realScore: "0:1" },
+        { id: "M7_6", round: "Kolejka 7", t1: "AFC Bournemouth", t2: "Sunderland", lock: "2026-10-18T15:00:00", realScore: "2:0" },
+        { id: "M7_7", round: "Kolejka 7", t1: "Brighton", t2: "Crystal Palace", lock: "2026-10-18T15:00:00", realScore: "5:0" },
+        { id: "M7_8", round: "Kolejka 7", t1: "Leeds United", t2: "Manchester United", lock: "2026-10-18T15:00:00", realScore: "1:1" },
+        { id: "M7_9", round: "Kolejka 7", t1: "Nottingham Forest", t2: "Arsenal", lock: "2026-10-18T17:30:00", realScore: "0:1" },
+        { id: "M7_10", round: "Kolejka 7", t1: "Tottenham Hotspur", t2: "Coventry City", lock: "2026-10-19T21:00:00", realScore: "3:1" },
+
+        // KOLEJKA 8
+        { id: "M8_1", round: "Kolejka 8", t1: "Ipswich Town", t2: "Nottingham Forest", lock: "2026-10-23T21:00:00", realScore: "" },
+        { id: "M8_2", round: "Kolejka 8", t1: "Aston Villa", t2: "Manchester City", lock: "2026-10-24T13:30:00", realScore: "" },
+        { id: "M8_3", round: "Kolejka 8", t1: "Arsenal", t2: "Everton", lock: "2026-10-24T16:00:00", realScore: "" },
+        { id: "M8_4", round: "Kolejka 8", t1: "Coventry City", t2: "Fulham", lock: "2026-10-24T16:00:00", realScore: "" },
+        { id: "M8_5", round: "Kolejka 8", t1: "Chelsea", t2: "Tottenham Hotspur", lock: "2026-10-24T18:30:00", realScore: "" },
+        { id: "M8_6", round: "Kolejka 8", t1: "Crystal Palace", t2: "Newcastle United", lock: "2026-10-25T15:00:00", realScore: "" },
+        { id: "M8_7", round: "Kolejka 8", t1: "Hull City", t2: "Brentford", lock: "2026-10-25T15:00:00", realScore: "" },
+        { id: "M8_8", round: "Kolejka 8", t1: "Liverpool", t2: "Brighton", lock: "2026-10-25T15:00:00", realScore: "" },
+        { id: "M8_9", round: "Kolejka 8", t1: "Manchester United", t2: "AFC Bournemouth", lock: "2026-10-25T15:00:00", realScore: "" },
+        { id: "M8_10", round: "Kolejka 8", t1: "Sunderland", t2: "Leeds United", lock: "2026-10-25T17:30:00", realScore: "" },
+
+        // KOLEJKA 9
+        { id: "M9_1", round: "Kolejka 9", t1: "Chelsea", t2: "Manchester United", lock: "2026-10-31T13:30:00", realScore: "" },
+        { id: "M9_2", round: "Kolejka 9", t1: "AFC Bournemouth", t2: "Leeds United", lock: "2026-10-31T16:00:00", realScore: "" },
+        { id: "M9_3", round: "Kolejka 9", t1: "Brentford", t2: "Nottingham Forest", lock: "2026-10-31T16:00:00", realScore: "" },
+        { id: "M9_4", round: "Kolejka 9", t1: "Coventry City", t2: "Sunderland", lock: "2026-10-31T16:00:00", realScore: "" },
+        { id: "M9_5", round: "Kolejka 9", t1: "Hull City", t2: "Ipswich Town", lock: "2026-10-31T16:00:00", realScore: "" },
+        { id: "M9_6", round: "Kolejka 9", t1: "Manchester City", t2: "Brighton", lock: "2026-10-31T16:00:00", realScore: "" },
+        { id: "M9_7", round: "Kolejka 9", t1: "Tottenham Hotspur", t2: "Crystal Palace", lock: "2026-10-31T18:30:00", realScore: "" },
+        { id: "M9_8", round: "Kolejka 9", t1: "Aston Villa", t2: "Fulham", lock: "2026-10-31T21:00:00", realScore: "" },
+        { id: "M9_9", round: "Kolejka 9", t1: "Liverpool", t2: "Arsenal", lock: "2026-11-01T17:30:00", realScore: "" },
+        { id: "M9_10", round: "Kolejka 9", t1: "Newcastle United", t2: "Everton", lock: "2026-11-02T21:00:00", realScore: "" },
+
+        // KOLEJKA 10
+        { id: "M10_1", round: "Kolejka 10", t1: "Everton FC", t2: "Coventry City", lock: "2026-11-06T21:00:00", realScore: "" },
+        { id: "M10_2", round: "Kolejka 10", t1: "Leeds United", t2: "Tottenham Hotspur", lock: "2026-11-07T13:30:00", realScore: "" },
+        { id: "M10_3", round: "Kolejka 10", t1: "Arsenal FC", t2: "Hull City", lock: "2026-11-07T16:00:00", realScore: "" },
+        { id: "M10_4", round: "Kolejka 10", t1: "Fulham FC", t2: "Newcastle United", lock: "2026-11-07T16:00:00", realScore: "" },
+        { id: "M10_5", round: "Kolejka 10", t1: "Nottingham Forest", t2: "Manchester City", lock: "2026-11-07T18:30:00", realScore: "" },
+        { id: "M10_6", round: "Kolejka 10", t1: "Brighton & Hove Albion", t2: "Brentford FC", lock: "2026-11-08T15:00:00", realScore: "" },
+        { id: "M10_7", round: "Kolejka 10", t1: "Crystal Palace", t2: "Liverpool FC", lock: "2026-11-08T15:00:00", realScore: "" },
+        { id: "M10_8", round: "Kolejka 10", t1: "Ipswich Town", t2: "AFC Bournemouth", lock: "2026-11-08T15:00:00", realScore: "" },
+        { id: "M10_9", round: "Kolejka 10", t1: "Sunderland AFC", t2: "Chelsea FC", lock: "2026-11-08T15:00:00", realScore: "" },
+        { id: "M10_10", round: "Kolejka 10", t1: "Manchester United", t2: "Aston Villa", lock: "2026-11-08T17:30:00", realScore: "" },
+
+        // KOLEJKA 11
+        { id: "M11_1", round: "Kolejka 11", t1: "Manchester City", t2: "Fulham FC", lock: "2026-11-21T13:30:00", realScore: "" },
+        { id: "M11_2", round: "Kolejka 11", t1: "AFC Bournemouth", t2: "Nottingham Forest", lock: "2026-11-21T16:00:00", realScore: "" },
+        { id: "M11_3", round: "Kolejka 11", t1: "Aston Villa", t2: "Sunderland AFC", lock: "2026-11-21T16:00:00", realScore: "" },
+        { id: "M11_4", round: "Kolejka 11", t1: "Chelsea FC", t2: "Leeds United", lock: "2026-11-21T16:00:00", realScore: "" },
+        { id: "M11_5", round: "Kolejka 11", t1: "Coventry City", t2: "Crystal Palace", lock: "2026-11-21T16:00:00", realScore: "" },
+        { id: "M11_6", round: "Kolejka 11", t1: "Tottenham Hotspur", t2: "Ipswich Town", lock: "2026-11-21T16:00:00", realScore: "" },
+        { id: "M11_7", round: "Kolejka 11", t1: "Newcastle United", t2: "Arsenal FC", lock: "2026-11-21T18:30:00", realScore: "" },
+        { id: "M11_8", round: "Kolejka 11", t1: "Hull City", t2: "Brighton & Hove Albion", lock: "2026-11-22T15:00:00", realScore: "" },
+        { id: "M11_9", round: "Kolejka 11", t1: "Liverpool FC", t2: "Manchester United", lock: "2026-11-22T17:30:00", realScore: "" },
+        { id: "M11_10", round: "Kolejka 11", t1: "Brentford FC", t2: "Everton FC", lock: "2026-11-23T21:00:00", realScore: "" },
+
+        // KOLEJKA 12
+        { id: "M12_1", round: "Kolejka 12", t1: "Nottingham Forest", t2: "Chelsea", lock: "2026-11-27T21:00:00", realScore: "" },
+        { id: "M12_2", round: "Kolejka 12", t1: "Manchester United", t2: "Brentford", lock: "2026-11-28T16:00:00", realScore: "" },
+        { id: "M12_3", round: "Kolejka 12", t1: "Leeds United", t2: "Coventry City", lock: "2026-11-28T16:00:00", realScore: "" },
+        { id: "M12_4", round: "Kolejka 12", t1: "Ipswich Town", t2: "Aston Villa", lock: "2026-11-28T18:30:00", realScore: "" },
+        { id: "M12_5", round: "Kolejka 12", t1: "Everton", t2: "Liverpool", lock: "2026-11-29T13:00:00", realScore: "" },
+        { id: "M12_6", round: "Kolejka 12", t1: "Brighton & Hove Albion", t2: "Newcastle United", lock: "2026-11-29T15:05:00", realScore: "" },
+        { id: "M12_7", round: "Kolejka 12", t1: "Fulham", t2: "AFC Bournemouth", lock: "2026-11-29T15:05:00", realScore: "" },
+        { id: "M12_8", round: "Kolejka 12", t1: "Sunderland", t2: "Tottenham Hotspur", lock: "2026-11-29T15:05:00", realScore: "" },
+        { id: "M12_9", round: "Kolejka 12", t1: "Crystal Palace", t2: "Hull City", lock: "2026-11-29T15:05:00", realScore: "" },
+        { id: "M12_10", round: "Kolejka 12", t1: "Arsenal", t2: "Manchester City", lock: "2026-11-29T17:30:00", realScore: "" },
+
+        // KOLEJKA 13
+        { id: "M13_1", round: "Kolejka 13", t1: "Coventry City", t2: "Ipswich Town", lock: "2026-12-01T21:00:00", realScore: "" },
+        { id: "M13_2", round: "Kolejka 13", t1: "Manchester City", t2: "Leeds United", lock: "2026-12-02T20:30:00", realScore: "" },
+        { id: "M13_3", round: "Kolejka 13", t1: "Hull City", t2: "Nottingham Forest", lock: "2026-12-02T20:30:00", realScore: "" },
+        { id: "M13_4", round: "Kolejka 13", t1: "Liverpool", t2: "Sunderland", lock: "2026-12-02T20:30:00", realScore: "" },
+        { id: "M13_5", round: "Kolejka 13", t1: "Chelsea", t2: "Crystal Palace", lock: "2026-12-02T20:30:00", realScore: "" },
+        { id: "M13_6", round: "Kolejka 13", t1: "Newcastle United", t2: "Manchester United", lock: "2026-12-02T21:15:00", realScore: "" },
+        { id: "M13_7", round: "Kolejka 13", t1: "AFC Bournemouth", t2: "Brighton & Hove Albion", lock: "2026-12-02T21:15:00", realScore: "" },
+        { id: "M13_8", round: "Kolejka 13", t1: "Brentford", t2: "Arsenal", lock: "2026-12-02T21:15:00", realScore: "" },
+        { id: "M13_9", round: "Kolejka 13", t1: "Aston Villa", t2: "Everton", lock: "2026-12-02T21:15:00", realScore: "" },
+        { id: "M13_10", round: "Kolejka 13", t1: "Tottenham Hotspur", t2: "Fulham", lock: "2026-12-03T21:00:00", realScore: "" },
+
+        // KOLEJKA 14
+        { id: "M14_1", round: "Kolejka 14", t1: "Chelsea", t2: "Liverpool", lock: "2026-12-05T13:30:00", realScore: "" },
+        { id: "M14_2", round: "Kolejka 14", t1: "Aston Villa", t2: "Crystal Palace", lock: "2026-12-05T16:00:00", realScore: "" },
+        { id: "M14_3", round: "Kolejka 14", t1: "AFC Bournemouth", t2: "Hull City", lock: "2026-12-05T16:00:00", realScore: "" },
+        { id: "M14_4", round: "Kolejka 14", t1: "Leeds United", t2: "Ipswich Town", lock: "2026-12-05T16:00:00", realScore: "" },
+        { id: "M14_5", round: "Kolejka 14", t1: "Manchester United", t2: "Coventry City", lock: "2026-12-05T16:00:00", realScore: "" },
+        { id: "M14_6", round: "Kolejka 14", t1: "Nottingham Forest", t2: "Brighton & Hove Albion", lock: "2026-12-05T18:30:00", realScore: "" },
+        { id: "M14_7", round: "Kolejka 14", t1: "Brentford", t2: "Manchester City", lock: "2026-12-05T21:00:00", realScore: "" },
+        { id: "M14_8", round: "Kolejka 14", t1: "Everton", t2: "Fulham", lock: "2026-12-06T15:00:00", realScore: "" },
+        { id: "M14_9", round: "Kolejka 14", t1: "Newcastle United", t2: "Sunderland", lock: "2026-12-06T15:00:00", realScore: "" },
+        { id: "M14_10", round: "Kolejka 14", t1: "Tottenham Hotspur", t2: "Arsenal", lock: "2026-12-06T17:30:00", realScore: "" },
+
+        // KOLEJKA 15
+        { id: "M15_1", round: "Kolejka 15", t1: "Fulham", t2: "Brentford", lock: "2026-12-12T16:00:00", realScore: "" },
+        { id: "M15_2", round: "Kolejka 15", t1: "Ipswich Town", t2: "Newcastle United", lock: "2026-12-12T16:00:00", realScore: "" },
+        { id: "M15_3", round: "Kolejka 15", t1: "Liverpool", t2: "Leeds United", lock: "2026-12-12T16:00:00", realScore: "" },
+        { id: "M15_4", round: "Kolejka 15", t1: "Manchester City", t2: "Chelsea", lock: "2026-12-12T18:30:00", realScore: "" },
+        { id: "M15_5", round: "Kolejka 15", t1: "Arsenal", t2: "AFC Bournemouth", lock: "2026-12-13T15:00:00", realScore: "" },
+        { id: "M15_6", round: "Kolejka 15", t1: "Brighton & Hove Albion", t2: "Everton", lock: "2026-12-13T15:00:00", realScore: "" },
+        { id: "M15_7", round: "Kolejka 15", t1: "Sunderland", t2: "Nottingham Forest", lock: "2026-12-13T15:00:00", realScore: "" },
+        { id: "M15_8", round: "Kolejka 15", t1: "Coventry City", t2: "Aston Villa", lock: "2026-12-13T17:30:00", realScore: "" },
+        { id: "M15_9", round: "Kolejka 15", t1: "Crystal Palace", t2: "Manchester United", lock: "2026-12-13T20:00:00", realScore: "" },
+        { id: "M15_10", round: "Kolejka 15", t1: "Hull City", t2: "Tottenham Hotspur", lock: "2026-12-14T21:00:00", realScore: "" }
     ];
 
-    function get3LetterCode(teamName) {
-        if (!teamName) return "???";
-        const codes = {
-            "Chelsea": "CHE",
-            "Liverpool": "LIV",
-            "Aston Villa": "AVL",
-            "Crystal Palace": "CRY",
-            "AFC Bournemouth": "BOU",
-            "Hull City": "HUL",
-            "Leeds United": "LEE",
-            "Ipswich Town": "IPS",
-            "Manchester United": "MUN",
-            "Coventry City": "COV",
-            "Nottingham Forest": "NFO",
-            "Brighton & Hove Albion": "BHA",
-            "Brentford": "BRE",
-            "Manchester City": "MCI",
-            "Everton": "EVE",
-            "Fulham": "FUL",
-            "Newcastle United": "NEW",
-            "Sunderland": "SUN",
-            "Tottenham Hotspur": "TOT",
-            "Arsenal": "ARS"
-        };
-        const code = codes[teamName] || teamName.substring(0, 3).toUpperCase();
-        return `${getTeamBadge(teamName)} ${code}`;
+    function determineActiveRoundIndex() {
+        const now = new Date();
+        for (let i = 0; i < roundsOrder.length; i++) {
+            const roundName = roundsOrder[i];
+            const roundMatches = allMatches.filter(m => m.round === roundName);
+            if (roundMatches.length === 0) continue;
+
+            const lockTimes = roundMatches.map(m => new Date(m.lock).getTime());
+            const maxLockTime = Math.max(...lockTimes);
+            const autoSwitchTime = maxLockTime + (26 * 60 * 60 * 1000);
+
+            if (now.getTime() < autoSwitchTime) return i;
+        }
+        return roundsOrder.length - 1;
     }
 
-    function refreshTwemoji() {
-        if (window.twemoji) {
-            twemoji.parse(document.body, { folder: 'svg', ext: '.svg' });
+    function applySavedTheme() {
+        const theme = localStorage.getItem('typerTheme') || 'light';
+        const btn = document.getElementById('theme-btn');
+        if (theme === 'dark') {
+            document.body.classList.add('dark-mode');
+            btn.innerText = "☀️ Jasny";
+        } else {
+            document.body.classList.remove('dark-mode');
+            btn.innerText = "🌙 Ciemny";
         }
     }
 
-    function isGroupSubmittedByPlayer(groupCode) {
-        const nick = localStorage.getItem('typerNick') || "";
-        return localStorage.getItem(`submitted_group_${groupCode.toLowerCase()}_${nick.toLowerCase()}`) === "true";
+    function toggleTheme() {
+        document.body.classList.toggle('dark-mode');
+        const isDark = document.body.classList.contains('dark-mode');
+        localStorage.setItem('typerTheme', isDark ? 'dark' : 'light');
+        document.getElementById('theme-btn').innerText = isDark ? "☀️ Jasny" : "🌙 Ciemny";
     }
 
-    async function initApp() {
-        try {
-            await loadAllScores();
-        } catch (e) {
-            console.error("Błąd ładowania bazy przy starcie:", e);
-        }
-
-        currentGroupIndex = 0;
-        document.getElementById('loading-screen').classList.add('hidden');
+    function windowInit() {
+        applySavedTheme();
+        currentRoundIndex = determineActiveRoundIndex();
+        
         const savedNick = localStorage.getItem('typerNick');
-        if (savedNick) { 
+        if (savedNick) {
             showApp(savedNick);
         } else {
-            document.getElementById('login-screen').classList.remove('hidden');
-            refreshTwemoji();
+            document.getElementById('login-screen').style.display = 'block';
         }
     }
-
-    window.onload = initApp;
+    window.onload = windowInit;
 
     function loginUser() {
-        const nickInput = document.getElementById('nick-input');
-        const nick = nickInput.value.trim();
+        const nick = document.getElementById('nick-input').value.trim();
         if (nick.length < 3) return alert('Nick musi mieć min. 3 znaki!');
-
         localStorage.setItem('typerNick', nick);
-        document.getElementById('login-screen').classList.add('hidden');
         showApp(nick);
     }
 
-    function showApp(nick) {
-        document.getElementById('app-screen').classList.remove('hidden');
-        document.getElementById('user-display').innerText = nick;
-        
-        fillLocalDraftFromDatabase(nick);
-        renderProgressBar();
-        renderActiveGroup();
+    function logoutUser() {
+        if (confirm("Czy na pewno chcesz zmienić nick / wylogować się?")) {
+            localStorage.removeItem('typerNick');
+            if (chatInterval) clearInterval(chatInterval);
+            location.reload();
+        }
     }
 
-    function fillLocalDraftFromDatabase(nick) {
-        if (!existingDatabaseRows || existingDatabaseRows.length === 0) return;
-        const userRow = existingDatabaseRows.find(r => r.gracz && r.gracz.toLowerCase() === nick.toLowerCase());
-        if (userRow) {
-            groupsOrder.forEach(g => {
-                const groupMatches = allMatches.filter(m => m.group === g);
-                let hasAtLeastOnePrediction = false;
+    function showApp(nick) {
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('app-screen').style.display = 'block';
+        document.getElementById('user-display').innerText = nick;
+        
+        renderProgressBar();
+        renderEmotePicker();
 
-                groupMatches.forEach(m => {
-                    const matchKey = m.id.toLowerCase();
-                    const score = userRow[matchKey]; 
-                    if (score && score.includes(":")) {
-                        const parts = score.split(":");
-                        localDraftScores[`home-${m.id}`] = parts[0].trim();
-                        localDraftScores[`away-${m.id}`] = parts[1].trim();
-                        hasAtLeastOnePrediction = true;
-                    }
-                });
+        loadCachedData();
+        renderActiveRound();
+        refreshAllData();
 
-                if (hasAtLeastOnePrediction) {
-                    localStorage.setItem(`submitted_group_${g.toLowerCase()}_${nick.toLowerCase()}`, "true");
-                }
+        loadChat();
+        if (chatInterval) clearInterval(chatInterval);
+        chatInterval = setInterval(loadChat, 6000);
+
+        loadLiveScoresFromAPI();
+        setInterval(loadLiveScoresFromAPI, 60000);
+    }
+
+    function syncScoresFromApi(apiMatches) {
+        if (!apiMatches || !Array.isArray(apiMatches)) return;
+
+        apiMatches.forEach(apiMatch => {
+            const hName = apiMatch.homeTeam?.name || "";
+            const aName = apiMatch.awayTeam?.name || "";
+
+            const matchedLocal = allMatches.find(m => {
+                const matchH = hName.toLowerCase().includes(m.t1.toLowerCase());
+                const matchA = aName.toLowerCase().includes(m.t2.toLowerCase());
+                return matchH && matchA;
             });
+
+            if (matchedLocal && apiMatch.score?.fullTime) {
+                const homeGoals = apiMatch.score.fullTime.home;
+                const awayGoals = apiMatch.score.fullTime.away;
+                
+                if (homeGoals !== null && awayGoals !== null && (apiMatch.status === 'FINISHED' || apiMatch.status === 'IN_PLAY' || apiMatch.status === 'PAUSED')) {
+                    matchedLocal.realScore = `${homeGoals}:${awayGoals}`;
+                }
+            }
+        });
+    }
+
+    async function loadLiveScoresFromAPI() {
+        const box = document.getElementById('live-scores-box');
+
+        try {
+            const res = await fetch(`${API_URL}?action=getLiveScores`);
+            if (!res.ok) throw new Error("API Error");
+            const data = await res.json();
+
+            if (data.matches) {
+                syncScoresFromApi(data.matches);
+                refreshAllData();
+            }
+
+            const todayStr = new Date().toISOString().split('T')[0];
+
+            const relevantMatches = (data.matches || []).filter(m => {
+                const isLive = m.status === 'IN_PLAY' || m.status === 'PAUSED';
+                const matchDateStr = m.utcDate ? m.utcDate.split('T')[0] : "";
+                const isTodayScheduled = (m.status === 'SCHEDULED' || m.status === 'TIMED') && matchDateStr === todayStr;
+                
+                return isLive || isTodayScheduled;
+            });
+
+            if (relevantMatches.length === 0) {
+                box.innerHTML = "<p style='color:#888; padding: 10px 0;'>Brak meczów rozgrywanych dzisiaj lub w tej chwili.</p>";
+                return;
+            }
+
+            box.innerHTML = relevantMatches.map(m => {
+                const home = m.homeTeam.name;
+                const away = m.awayTeam.name;
+                const isLive = m.status === 'IN_PLAY' || m.status === 'PAUSED';
+
+                const scoreHome = m.score?.fullTime?.home ?? m.score?.halfTime?.home ?? 0;
+                const scoreAway = m.score?.fullTime?.away ?? m.score?.halfTime?.away ?? 0;
+                
+                const matchTime = new Date(m.utcDate).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                
+                const scoreOrTimeDisplay = isLive 
+                    ? `<span style="color:var(--accent); background:#38003c; padding:2px 8px; border-radius:4px;">${scoreHome} : ${scoreAway}</span>`
+                    : `<span style="color:#aaa; background:#2a2a2a; padding:2px 8px; border-radius:4px; font-size:12px;">⏰ ${matchTime}</span>`;
+
+                const badgeDisplay = isLive 
+                    ? `<span class="live-badge">${m.status === 'PAUSED' ? 'PRZERWA' : 'LIVE'}</span>`
+                    : `<span style="background:#555; color:white; font-size:10px; padding:2px 6px; border-radius:10px;">Zaplanowany</span>`;
+
+                return `
+                    <div class="live-score-item">
+                        <span style="font-weight:bold; display:flex; align-items:center; gap:6px;">
+                            ${getTeamLogoHtml(home)} ${home} 
+                            ${scoreOrTimeDisplay} 
+                            ${getTeamLogoHtml(away)} ${away}
+                        </span>
+                        ${badgeDisplay}
+                    </div>
+                `;
+            }).join('');
+
+        } catch(e) {
+            box.innerHTML = "<p style='color:#888;'>Brak meczów na żywo lub błąd połączenia z serwerem.</p>";
         }
     }
 
     function renderProgressBar() {
         const bar = document.getElementById('steps-bar');
         bar.innerHTML = "";
-        
-        groupsOrder.forEach((g, idx) => {
+        roundsOrder.forEach((r, idx) => {
             const span = document.createElement('span');
-            const isDone = isGroupSubmittedByPlayer(g);
-            span.className = `progress-step ${idx === currentGroupIndex ? 'active' : ''}`;
-            span.innerText = isDone ? `${g} ✓` : g;
-            span.onclick = () => changeGroup(idx);
+            span.className = `progress-step ${idx === currentRoundIndex ? 'active' : ''}`;
+            span.innerText = r; 
+            span.onclick = () => changeRound(idx);
             bar.appendChild(span);
         });
     }
 
-    function changeGroup(targetIndex) {
-        saveCurrentInputsToDraft();
-        currentGroupIndex = targetIndex;
+    function changeRound(idx) {
+        currentRoundIndex = idx;
+        localDraftScores = {};
         renderProgressBar();
-        renderActiveGroup();
+        loadCachedData();
+        renderActiveRound();
+        refreshAllData();
     }
 
-    function saveCurrentInputsToDraft() {
-        const currentCode = groupsOrder[currentGroupIndex];
-        if (isGroupSubmittedByPlayer(currentCode)) return;
-
-        const rows = document.querySelectorAll('.match-row');
-        rows.forEach(row => {
-            const id = row.getAttribute('data-id');
-            const isLocked = row.getAttribute('data-locked') === "true";
-            if (!isLocked) {
-                const homeInput = row.querySelector('.home-team');
-                const awayInput = row.querySelector('.away-team');
-                if(homeInput && awayInput) {
-                    localDraftScores[`home-${id}`] = homeInput.value;
-                    localDraftScores[`away-${id}`] = awayInput.value;
-                }
-            }
-        });
+    function updateDraftScore(type, matchId, value) {
+        localDraftScores[`${type}-${matchId}`] = value;
     }
 
-    function renderActiveGroup() {
-        const currentCode = groupsOrder[currentGroupIndex];
-        document.getElementById('group-title').innerText = `⚽ ${groupLabels[currentCode] || currentCode}`;
+    function renderActiveRound() {
+        const activeElem = document.activeElement;
+        const isEditing = activeElem && activeElem.classList && (activeElem.classList.contains('home-team') || activeElem.classList.contains('away-team'));
         
-        const container = document.getElementById('matches-list');
-        container.innerHTML = "";
-        const now = new Date();
-        const groupMatches = allMatches.filter(m => m.group === currentCode);
-        const isGroupPermanentlyLocked = isGroupSubmittedByPlayer(currentCode);
-
-        if (groupMatches.length === 0) {
-            container.innerHTML = "<p style='text-align:center; color:#8a99ad;'>Brak meczów.</p>";
+        if (isEditing) {
             return;
         }
 
-        groupMatches.forEach((match, index) => {
-            const lockTime = new Date(match.lock);
-            const isLocked = (now >= lockTime) || isGroupPermanentlyLocked;
+        const currentRound = roundsOrder[currentRoundIndex];
+        document.getElementById('group-title').innerText = `⚽ RUNDA TYPOWANIA: ${currentRound.toUpperCase()}`;
+        const container = document.getElementById('matches-list');
+        container.innerHTML = "";
+        
+        const roundMatches = allMatches.filter(m => m.round === currentRound);
+        const now = new Date();
 
+        if (roundMatches.length === 0) {
+            container.innerHTML = "<p style='text-align:center; padding:20px;'>Brak meczów dla tej kolejki.</p>";
+            return;
+        }
+
+        roundMatches.forEach((match) => {
             const div = document.createElement('div');
             div.className = "match-row";
-            div.setAttribute('data-id', match.id);
-            div.setAttribute('data-locked', isLocked);
-            
-            const nextMatch = groupMatches[index + 1];
-            const nextMatchId = nextMatch ? nextMatch.id : null;
-
-            const savedHome = localDraftScores[`home-${match.id}`] || "";
-            const savedAway = localDraftScores[`away-${match.id}`] || "";
-
-            const f1 = getTeamBadge(match.t1);
-            const f2 = getTeamBadge(match.t2);
-
-            let officialResultText = "";
-            if (match.score && match.score !== "") {
-                officialResultText = ` <b style="color:var(--primary)">[Wynik: ${match.score}]</b>`;
-            }
-
-            let statusMessage = `⏰ ${match.dayLabel} | ${match.timeCET} CET`;
-            if (now >= lockTime) {
-                statusMessage = '<span class="locked-text">🔒 ZABLOKOWANY (Czas minął)</span>';
-            } else if (isGroupPermanentlyLocked) {
-                statusMessage = '<span class="submitted-text">🔒 ZABLOKOWANY (Wysłano)</span>';
-            }
+            const savedHome = localDraftScores[`home-${match.id}`] !== undefined ? localDraftScores[`home-${match.id}`] : "";
+            const savedAway = localDraftScores[`away-${match.id}`] !== undefined ? localDraftScores[`away-${match.id}`] : "";
+            const isMatchLocked = (now >= new Date(match.lock));
 
             div.innerHTML = `
                 <div class="match-info">
-                    <span class="match-teams">${f1} ${match.t1} – ${f2} ${match.t2} ${officialResultText}</span>
-                    <span class="match-date">${statusMessage}</span>
+                    <span class="match-teams">
+                        ${getTeamLogoHtml(match.t1)} ${match.t1} - ${getTeamLogoHtml(match.t2)} ${match.t2}
+                    </span>
+                    <span class="match-date">${isMatchLocked ? '🔒 Zablokowane' : '⏰ ' + match.lock.replace('T', ' ').substring(0,16)}</span>
                 </div>
                 <div class="score-inputs">
-                    <input type="number" class="home-team" id="home-${match.id}" min="0" placeholder="-" value="${savedHome}" ${isLocked ? 'disabled' : ''} oninput="handleHomeInput('${match.id}')">
+                    <input type="number" class="home-team" data-id="${match.id}" value="${savedHome}" ${isMatchLocked ? 'disabled' : ''} oninput="updateDraftScore('home', '${match.id}', this.value); autoTab(this)">
                     <span>:</span>
-                    <input type="number" class="away-team" id="away-${match.id}" min="0" placeholder="-" value="${savedAway}" ${isLocked ? 'disabled' : ''} oninput="handleAwayInput('${match.id}', '${nextMatchId}')">
+                    <input type="number" class="away-team" data-id="${match.id}" value="${savedAway}" ${isMatchLocked ? 'disabled' : ''} oninput="updateDraftScore('away', '${match.id}', this.value); autoTab(this)">
                 </div>
             `;
             container.appendChild(div);
         });
-
-        validateGroupCompletion();
-        refreshTwemoji(); 
     }
 
-    function handleHomeInput(matchId) {
-        const homeInput = document.getElementById(`home-${matchId}`);
-        if (homeInput && homeInput.value !== "") {
-            const awayInput = document.getElementById(`away-${matchId}`);
-            if (awayInput) awayInput.focus();
-        }
-        saveCurrentInputsToDraft();
-        validateGroupCompletion();
-    }
-
-    function handleAwayInput(currentMatchId, nextMatchId) {
-        const awayInput = document.getElementById(`away-${currentMatchId}`);
-        if (awayInput && awayInput.value !== "" && nextMatchId) {
-            const nextHomeInput = document.getElementById(`home-${nextMatchId}`);
-            if (nextHomeInput && !nextHomeInput.disabled) { nextHomeInput.focus(); }
-        }
-        saveCurrentInputsToDraft();
-        validateGroupCompletion();
-    }
-
-    function validateGroupCompletion() {
-        const currentCode = groupsOrder[currentGroupIndex];
-        const submitContainer = document.getElementById('submit-container');
-
-        if (isGroupSubmittedByPlayer(currentCode)) {
-            submitContainer.innerHTML = `<div class="success-box">⭐ Ta kolejka została już przez Ciebie zatwierdzona i zapisana!</div>`;
-            return;
-        }
-
-        submitContainer.innerHTML = `
-            <button id="submit-btn" onclick="submitCurrentGroup()" style="margin-top: 25px; font-size: 18px; box-shadow: 0 4px 10px rgba(1, 195, 141, 0.3);" disabled>
-                Wypełnij wszystkie mecze tej kolejki
-            </button>
-        `;
-        const rows = document.querySelectorAll('.match-row');
-        let allFilled = true;
-        rows.forEach(row => {
-            const isLocked = row.getAttribute('data-locked') === "true";
-            if (!isLocked) {
-                const homeInput = row.querySelector('.home-team');
-                const awayInput = row.querySelector('.away-team');
-                if (homeInput && awayInput && (homeInput.value === "" || awayInput.value === "")) {
-                    allFilled = false;
-                }
+    function randomizeAllScores() {
+        const possibleGoals = [0, 1, 1, 1, 2, 2, 2, 3, 3, 4];
+        document.querySelectorAll('.match-row').forEach(row => {
+            const h = row.querySelector('.home-team');
+            const a = row.querySelector('.away-team');
+            if (h && a && !h.disabled) {
+                const randomHome = possibleGoals[Math.floor(Math.random() * possibleGoals.length)];
+                const randomAway = possibleGoals[Math.floor(Math.random() * possibleGoals.length)];
+                h.value = randomHome;
+                a.value = randomAway;
+                const matchId = h.getAttribute('data-id');
+                localDraftScores[`home-${matchId}`] = randomHome;
+                localDraftScores[`away-${matchId}`] = randomAway;
             }
         });
-        const btn = document.getElementById('submit-btn');
-        if (btn) {
-            if (allFilled) {
-                btn.removeAttribute('disabled');
-                btn.innerText = currentGroupIndex === groupsOrder.length - 1
-                    ? "💾 Zapisz i Zakończ Typowanie!"
-                    : `💾 Zapisz i przejdź do: ${groupsOrder[currentGroupIndex + 1]}`;
-            } else {
-                btn.setAttribute('disabled', 'true');
-                btn.innerText = "Wpisz wszystkie otwarte wyniki tej kolejki, aby zapisać";
+    }
+
+    function autoTab(input) {
+        if (input.value.length >= 1) {
+            const inputs = Array.from(document.querySelectorAll('.score-inputs input:not([disabled])'));
+            const currentIndex = inputs.indexOf(input);
+            if (currentIndex >= 0 && currentIndex < inputs.length - 1) {
+                inputs[currentIndex + 1].focus();
+                inputs[currentIndex + 1].select();
             }
         }
     }
 
-    async function submitCurrentGroup() {
-        const currentCode = groupsOrder[currentGroupIndex];
+    function loadCachedData() {
+        const currentRound = roundsOrder[currentRoundIndex];
         const nick = localStorage.getItem('typerNick');
 
-        if (isGroupSubmittedByPlayer(currentCode)) return;
+        const cachedUserPreds = localStorage.getItem(`userPreds_${nick}_${currentRound}`);
+        if (cachedUserPreds) {
+            try {
+                const data = JSON.parse(cachedUserPreds);
+                allMatches.filter(m => m.round === currentRound).forEach(m => {
+                    if (data[m.id] && localDraftScores[`home-${m.id}`] === undefined) {
+                        const p = data[m.id].toString().split(':');
+                        if (p.length === 2) {
+                            localDraftScores[`home-${m.id}`] = p[0];
+                            localDraftScores[`away-${m.id}`] = p[1];
+                        }
+                    }
+                });
+            } catch(e) {}
+        }
 
-        saveCurrentInputsToDraft();
+        const cachedAllPreds = localStorage.getItem(`allPreds_${currentRound}`);
+        if (cachedAllPreds) {
+            try { renderAllPredictionsTable(JSON.parse(cachedAllPreds)); } catch(e) {}
+        }
 
-        const updateData = { "gracz": nick };
-        allMatches.forEach(m => {
-            const matchKey = m.id.toLowerCase();
-            const homeVal = localDraftScores[`home-${m.id}`];
-            const awayVal = localDraftScores[`away-${m.id}`];
-            if (homeVal !== undefined && awayVal !== undefined && homeVal !== "" && awayVal !== "") {
-                updateData[matchKey] = `${homeVal}:${awayVal}`;
-            }
-        });
-        const btn = document.getElementById('submit-btn');
+        const cachedData = localStorage.getItem(`allData_cache`);
+        if (cachedData) {
+            try { processAndRenderLeaderboard(JSON.parse(cachedData)); } catch(e) {}
+        }
+    }
+
+    async function refreshAllData() {
+        const currentRound = roundsOrder[currentRoundIndex];
+        const nick = localStorage.getItem('typerNick');
 
         try {
-            if (btn) {
-                btn.setAttribute('disabled', 'true');
-                btn.innerText = "Wysyłanie do bazy...";
+            const [userPredsRes, allPredsRes, allDataRes] = await Promise.all([
+                fetch(`${API_URL}?action=getUserPredictions&gracz=${encodeURIComponent(nick)}&kolejka=${encodeURIComponent(currentRound)}`).then(r => r.json()),
+                fetch(`${API_URL}?action=getAllPredictions&kolejka=${encodeURIComponent(currentRound)}`).then(r => r.json()),
+                fetch(`${API_URL}?action=getAllData`).then(r => r.json())
+            ]);
+
+            localStorage.setItem(`userPreds_${nick}_${currentRound}`, JSON.stringify(userPredsRes));
+            localStorage.setItem(`allPreds_${currentRound}`, JSON.stringify(allPredsRes));
+            localStorage.setItem(`allData_cache`, JSON.stringify(allDataRes));
+
+            if (userPredsRes && typeof userPredsRes === 'object') {
+                allMatches.filter(m => m.round === currentRound).forEach(m => {
+                    if (userPredsRes[m.id] && localDraftScores[`home-${m.id}`] === undefined) {
+                        const p = userPredsRes[m.id].toString().split(':');
+                        if (p.length === 2) {
+                            localDraftScores[`home-${m.id}`] = p[0];
+                            localDraftScores[`away-${m.id}`] = p[1];
+                        }
+                    }
+                });
+                renderActiveRound();
             }
 
-            const res = await fetch(API_URL, {
-                method: 'POST',
-                body: JSON.stringify(updateData)
+            renderAllPredictionsTable(allPredsRes);
+            processAndRenderLeaderboard(allDataRes);
+
+        } catch (e) {
+            console.error("Błąd pobierania danych z bazy:", e);
+        }
+    }
+
+    async function submitEntireRound() {
+        const nick = localStorage.getItem('typerNick');
+        const currentRound = roundsOrder[currentRoundIndex];
+        const btn = document.getElementById('quick-save-btn');
+
+        const predictionsPayload = {};
+        document.querySelectorAll('.match-row').forEach(row => {
+            const h = row.querySelector('.home-team');
+            const a = row.querySelector('.away-team');
+            if (h && a && h.value !== "" && a.value !== "" && !h.disabled) {
+                predictionsPayload[h.getAttribute('data-id')] = `${h.value}:${a.value}`;
+            }
+        });
+
+        const dataToSend = {
+            action: "savePredictions",
+            gracz: nick,
+            kolejka: currentRound,
+            predictions: predictionsPayload
+        };
+
+        try {
+            btn.innerText = "Zapisywanie...";
+            
+            await fetch(API_URL, { 
+                method: 'POST', 
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(dataToSend) 
             });
-            const responseData = await res.json();
 
-            if (responseData.status === "error") throw new Error(responseData.message || "Błąd bazy danych");
-
-            localStorage.setItem(`submitted_group_${currentCode.toLowerCase()}_${nick.toLowerCase()}`, "true");
-            const indexToUpdate = existingDatabaseRows.findIndex(r => r.gracz && r.gracz.toLowerCase() === nick.toLowerCase());
-            if (indexToUpdate !== -1) {
-                Object.assign(existingDatabaseRows[indexToUpdate], updateData);
-            } else {
-                existingDatabaseRows.push(updateData);
-            }
-
-            alert(`${groupLabels[currentCode] || currentCode} została pomyślnie zapisana! 🚀`);
-            
-            if (currentGroupIndex < groupsOrder.length - 1) {
-                currentGroupIndex++;
-            }
-            
-            renderProgressBar();
-            renderActiveGroup(); 
-            try { await loadAllScores(); } catch (e) {}
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-
-        } catch (error) {
-            console.error(error);
-            alert('❌ Błąd zapisu! Dane NIE trafiły do bazy danych. Powód: ' + error.message);
-            if (btn) btn.removeAttribute('disabled');
-            validateGroupCompletion();
+            alert("Typy zostały wysłane do bazy danych!");
+            btn.innerText = "💾 Zapisz swoje typy";
+            setTimeout(refreshAllData, 1000);
+        } catch (e) {
+            alert("Błąd połączenia z bazą!");
+            btn.innerText = "💾 Zapisz swoje typy";
         }
     }
 
-    function setTableFilter(filterValue) {
-        currentTableFilter = filterValue;
-        document.getElementById('filter-btn-k14').classList.remove('active');
-        document.getElementById('filter-btn-k15').classList.remove('active');
-        document.getElementById('filter-btn-all').classList.remove('active');
-        
-        if (filterValue === 'K14') {
-            document.getElementById('filter-btn-k14').classList.add('active');
-        } else if (filterValue === 'K15') {
-            document.getElementById('filter-btn-k15').classList.add('active');
-        } else {
-            document.getElementById('filter-btn-all').classList.add('active');
-        }
-        
-        buildGlobalTableUI();
-    }
+    function renderAllPredictionsTable(playersData) {
+        const currentRound = roundsOrder[currentRoundIndex];
+        const currentNick = localStorage.getItem('typerNick');
+        const headerRow = document.getElementById('all-preds-header');
+        const tbody = document.getElementById('all-preds-body');
+        const roundMatches = allMatches.filter(m => m.round === currentRound);
+        const now = new Date();
 
-    function evaluatePrediction(playerPrediction, officialResult) {
-        if (!officialResult || officialResult === "" || !playerPrediction || playerPrediction === "-" || !playerPrediction.includes(":")) {
-            return { points: 0, cssClass: "", type: "none" };
-        }
-
-        const exactPoints = 3;
-        const trendPoints = 1;
-
-        if (playerPrediction.trim() === officialResult.trim()) {
-            return { points: exactPoints, cssClass: "cell-exact", type: "exact" };
-        }
-        const [pHome, pAway] = playerPrediction.split(":").map(Number);
-        const [oHome, oAway] = officialResult.split(":").map(Number);
-        const playerTrend = pHome > pAway ? 1 : (pHome < pAway ? -1 : 0);
-        const officialTrend = oHome > oAway ? 1 : (oHome < oAway ? -1 : 0);
-        if (playerTrend === officialTrend) {
-            return { points: trendPoints, cssClass: "cell-trend", type: "trend" };
-        }
-        return { points: 0, cssClass: "cell-miss", type: "miss" };
-    }
-
-    async function loadAllScores() {
-        const response = await fetch(API_URL);
-        const data = await response.json();
-        existingDatabaseRows = data[KEY_NAME] || [];
-        buildGlobalTableUI();
-    }
-
-    function buildGlobalTableUI() {
-        const thead = document.getElementById('table-head');
-        const tbody = document.getElementById('table-body');
-        const leaderboardBody = document.getElementById('leaderboard-body');
-        const loggedInUser = localStorage.getItem('typerNick') || "";
-        
-        let filteredMatches = allMatches;
-        if (currentTableFilter === "K14") {
-            filteredMatches = allMatches.filter(m => m.group === "K14");
-        } else if (currentTableFilter === "K15") {
-            filteredMatches = allMatches.filter(m => m.group === "K15");
-        }
-
-        thead.innerHTML = "";
-        const trHead = document.createElement('tr');
-        trHead.innerHTML = "<th style='position:sticky; left:0; background:#1a2238; z-index:3;'>Gracz</th>";
-        
-        filteredMatches.forEach(m => {
-            const homeFormat = get3LetterCode(m.t1);
-            const awayFormat = get3LetterCode(m.t2);
-            const resultSub = m.score ? `<br><span style="color:#01c38d; font-size:10px;">(${m.score})</span>` : `<br><span style="color:#8a99ad; font-size:10px;">${m.group}</span>`;
-            
-            trHead.innerHTML += `
+        headerRow.innerHTML = "<th>Gracz</th>";
+        roundMatches.forEach(m => {
+            headerRow.innerHTML += `
                 <th>
-                    <div class="th-match-header" style="flex-direction:column; padding: 4px 0;">
-                        <div>${homeFormat} – ${awayFormat}</div>
-                        ${resultSub}
+                    <div class="table-logo-header">
+                        ${getTeamLogoHtml(m.t1)} - ${getTeamLogoHtml(m.t2)}
                     </div>
+                    <small>(${m.realScore || '?-?'})</small>
                 </th>`;
         });
-        thead.appendChild(trHead);
+        headerRow.innerHTML += "<th>Pkt (Runda)</th>";
 
-        let playersLeaderboard = [];
-        tbody.innerHTML = "";
-
-        if (!Array.isArray(existingDatabaseRows) || existingDatabaseRows.length === 0) {
-            tbody.innerHTML = "<tr><td colspan='100'>Brak wpisów w bazie danych.</td></tr>";
-            leaderboardBody.innerHTML = "<tr><td colspan='3'>Brak danych do rankingu.</td></tr>";
+        if (!playersData || !Array.isArray(playersData) || playersData.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="${roundMatches.length + 2}">Brak typów w bazie dla tej kolejki.</td></tr>`;
             return;
         }
 
-        const loggedInUserRow = existingDatabaseRows.find(r => r.gracz && r.gracz.toLowerCase() === loggedInUser.toLowerCase());
-
-        existingDatabaseRows.forEach(row => {
-            if (!row.gracz) return;
-            let totalPoints = 0, countExact = 0, countTrend = 0;
+        tbody.innerHTML = "";
+        playersData.forEach(p => {
             const tr = document.createElement('tr');
-            let rowHtml = `<td style="font-weight:bold; color:#01c38d; position:sticky; left:0; background:#131927; z-index:1;">${row.gracz}</td>`;
-            
-            allMatches.forEach(m => {
-                const matchKey = m.id.toLowerCase();
-                const playerPrediction = row[matchKey] || '-';
-                const evaluation = evaluatePrediction(playerPrediction, m.score);
-                totalPoints += evaluation.points;
-                if (evaluation.type === "exact") countExact++;
-                if (evaluation.type === "trend") countTrend++;
-            });
+            const isCurrentPlayer = (p.gracz === currentNick);
+            let cellsHtml = `<td style="font-weight:bold; text-align:left;">${p.gracz} ${isCurrentPlayer ? '(Ty)' : ''}</td>`;
+            let roundPoints = 0;
 
-            filteredMatches.forEach(m => {
-                const matchKey = m.id.toLowerCase();
-                const playerPrediction = row[matchKey] || '-';
-                const evaluation = evaluatePrediction(playerPrediction, m.score);
+            roundMatches.forEach(m => {
+                const rawPred = p.typy ? (p.typy[m.id] || "-") : "-";
+                const isMatchStarted = (now >= new Date(m.lock));
+                let matchClass = "";
+                let displayPred = rawPred;
 
-                let cellTextToShow = playerPrediction;
-                let finalCssClass = evaluation.cssClass;
+                if (!isCurrentPlayer && !isMatchStarted) displayPred = "🔒";
 
-                if (row.gracz.toLowerCase() !== loggedInUser.toLowerCase()) {
-                    const loggedInUserPrediction = loggedInUserRow ? loggedInUserRow[matchKey] : "";
-                    const hasLoggedInUserPredicted = loggedInUserPrediction && loggedInUserPrediction.includes(":");
+                if (m.realScore && rawPred !== "-") {
+                    const [rh, ra] = m.realScore.split(':').map(Number);
+                    const [ph, pa] = rawPred.split(':').map(Number);
 
-                    if (!hasLoggedInUserPredicted) {
-                        cellTextToShow = "🔒 Ukryte";
-                        finalCssClass = "";
+                    if (!isNaN(rh) && !isNaN(ra) && !isNaN(ph) && !isNaN(pa)) {
+                        if (rh === ph && ra === pa) {
+                            matchClass = "tag-exact";
+                            roundPoints += 60;
+                        } 
+                        else if ((rh > ra && ph > pa) || (rh < ra && ph < pa) || (rh === ra && ph === pa)) {
+                            matchClass = "tag-winner";
+                            roundPoints += 25;
+                        }
                     }
                 }
 
-                rowHtml += `<td class="${finalCssClass}">${cellTextToShow}</td>`;
+                cellsHtml += `<td class="${matchClass}">${displayPred}</td>`;
             });
-            
-            tr.innerHTML = rowHtml;
-            tbody.appendChild(tr);
-            playersLeaderboard.push({ name: row.gracz, points: totalPoints, exacts: countExact, trends: countTrend });
-        });
 
-        playersLeaderboard.sort((a, b) => b.points !== a.points ? b.points - a.points : b.exacts - a.exacts);
-        leaderboardBody.innerHTML = "";
-        playersLeaderboard.forEach((player, index) => {
-            const trRank = document.createElement('tr');
-            trRank.className = "leaderboard-row";
-            trRank.innerHTML = `
-                <td><span class="rank-badge">${index + 1}</span></td>
-                <td style="text-align: left; padding-left: 15px; font-weight: bold; color: #fff;">
-                    ${player.name} <span class="stats-span">(🟢 x${player.exacts}, 🟡 x${player.trends})</span>
-                </td>
-                <td style="font-weight: bold; color: var(--primary); font-size: 16px;">${player.points} pkt</td>
-            `;
-            leaderboardBody.appendChild(trRank);
+            cellsHtml += `<td style="font-weight:bold; color:var(--accent); background:#38003c;">${roundPoints}</td>`;
+            tr.innerHTML = cellsHtml;
+            tbody.appendChild(tr);
         });
-        refreshTwemoji(); 
+    }
+
+    function processAndRenderLeaderboard(data) {
+        const tbody = document.getElementById('leaderboard-body');
+        if (!data || !data.predictions) {
+            tbody.innerHTML = `<tr><td colspan="3">Brak danych w klasyfikacji.</td></tr>`;
+            return;
+        }
+
+        const totalScores = {};
+        const now = new Date();
+
+        for (let i = 0; i <= currentRoundIndex; i++) {
+            const kolejkaName = roundsOrder[i];
+            const roundPlayers = data.predictions[kolejkaName];
+            if (!roundPlayers) continue;
+
+            const roundScores = {};
+
+            Object.keys(roundPlayers).forEach(player => {
+                if (!totalScores[player]) totalScores[player] = 0;
+                if (!roundScores[player]) roundScores[player] = 0;
+                
+                const playerPreds = roundPlayers[player];
+                Object.keys(playerPreds).forEach(matchId => {
+                    const match = allMatches.find(m => m.id === matchId);
+                    const pred = playerPreds[matchId];
+                    
+                    if (match && match.realScore && pred && pred !== "-") {
+                        const [rh, ra] = match.realScore.split(':').map(Number);
+                        const [ph, pa] = pred.split(':').map(Number);
+
+                        if (!isNaN(rh) && !isNaN(ra) && !isNaN(ph) && !isNaN(pa)) {
+                            let matchPts = 0;
+                            if (rh === ph && ra === pa) matchPts = 60;
+                            else if ((rh > ra && ph > pa) || (rh < ra && ph < pa) || (rh === ra && ph === pa)) matchPts = 25;
+                            
+                            roundScores[player] += matchPts;
+                            totalScores[player] += matchPts;
+                        }
+                    }
+                });
+            });
+
+            const roundMatches = allMatches.filter(m => m.round === kolejkaName);
+            const isRoundFinished = roundMatches.length > 0 && roundMatches.every(m => now >= new Date(m.lock));
+
+            if (isRoundFinished) {
+                const sortedRound = Object.keys(roundScores)
+                    .map(p => ({ player: p, score: roundScores[p] }))
+                    .sort((a, b) => b.score - a.score);
+
+                if (sortedRound.length > 0 && sortedRound[0].score > 0) {
+                    const topScore = sortedRound[0].score;
+                    sortedRound.filter(p => p.score === topScore).forEach(p => totalScores[p.player] += 25);
+                }
+            }
+        }
+
+        const sortedList = Object.keys(totalScores)
+            .map(p => ({ gracz: p, punkty: totalScores[p] }))
+            .sort((a, b) => b.punkty - a.punkty);
+
+        if (sortedList.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="3">Brak wpisanych typów.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = "";
+        sortedList.forEach((row, idx) => {
+            tbody.innerHTML += `
+                <tr>
+                    <td><b>${idx + 1}</b></td>
+                    <td style="text-align: left; padding-left: 15px; font-weight: bold;">${row.gracz}</td>
+                    <td style="font-weight: bold; color: #028a5a;">${row.punkty} pkt</td>
+                </tr>`;
+        });
+    }
+
+    function renderEmotePicker() {
+        const picker = document.getElementById('emote-picker');
+        if (!picker) return;
+        picker.innerHTML = "";
+        Object.keys(EMOTES).forEach(code => {
+            const img = document.createElement('img');
+            img.src = EMOTES[code];
+            img.title = code;
+            img.onclick = () => insertEmote(code);
+            picker.appendChild(img);
+        });
+    }
+
+    function toggleEmotePicker(event) {
+        event.stopPropagation();
+        const picker = document.getElementById('emote-picker');
+        if (picker) picker.classList.toggle('hidden');
+    }
+
+    function insertEmote(code) {
+        const input = document.getElementById('chat-input');
+        input.value += ` ${code} `;
+        input.focus();
+        document.getElementById('emote-picker').classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+        const picker = document.getElementById('emote-picker');
+        const btn = document.querySelector('.btn-emote-picker');
+        if (picker && !picker.contains(e.target) && e.target !== btn) {
+            picker.classList.add('hidden');
+        }
+    });
+
+    function parseEmotes(text) {
+        if (!text) return "";
+        let parsedText = text;
+        Object.keys(EMOTES).forEach(code => {
+            const imgHtml = `<img src="${EMOTES[code]}" class="chat-img-emote" alt="${code}">`;
+            parsedText = parsedText.split(code).join(imgHtml);
+        });
+        return parsedText;
+    }
+
+    async function loadChat() {
+        try {
+            const res = await fetch(`${API_URL}?action=getChat`);
+            const messages = await res.json();
+            const box = document.getElementById('chat-box');
+
+            if (!messages || !Array.isArray(messages) || messages.length === 0) {
+                box.innerHTML = '<p style="color:#888; font-size:12px; text-align:center; margin:auto;">Brak wiadomości. Napisz coś jako pierwszy!</p>';
+                return;
+            }
+
+            box.innerHTML = messages.map(m => {
+                let formattedTime = "";
+                if (m.timestamp) {
+                    const d = new Date(m.timestamp);
+                    if (!isNaN(d)) {
+                        const day = String(d.getDate()).padStart(2, '0');
+                        const month = String(d.getMonth() + 1).padStart(2, '0');
+                        const hours = String(d.getHours()).padStart(2, '0');
+                        const minutes = String(d.getMinutes()).padStart(2, '0');
+                        formattedTime = `${day}.${month}, ${hours}:${minutes}`;
+                    }
+                }
+
+                return `
+                    <div class="chat-msg">
+                        <span class="time">${formattedTime ? '[' + formattedTime + ']' : ''}</span>
+                        <span class="nick">${m.gracz}</span>:
+                        <span>${parseEmotes(m.wiadomosc)}</span>
+                    </div>
+                `;
+            }).join('');
+            box.scrollTop = box.scrollHeight;
+        } catch(e) {}
+    }
+
+    async function sendChatMessage() {
+        const input = document.getElementById('chat-input');
+        const text = input.value.trim();
+        const nick = localStorage.getItem('typerNick');
+        if (!text) return;
+
+        input.value = "";
+
+        try {
+            await fetch(API_URL, { 
+                method: 'POST', 
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: "sendChat", gracz: nick, wiadomosc: text }) 
+            });
+            setTimeout(loadChat, 500);
+        } catch(e) {}
     }
 </script>
 </body>
