@@ -46,7 +46,7 @@
         }
 
         body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; display: flex; flex-direction: column; align-items: center; transition: background 0.3s, color 0.3s; }
-        .container { max-width: 900px; width: 100%; box-sizing: border-box; position: relative; }
+        .container { max-width: 900px; width: 100%; box-sizing: border-box; position: relative; z-index: 1; }
         
         .theme-toggle { position: absolute; top: 15px; right: 15px; background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.4); color: var(--accent); padding: 8px 12px; border-radius: 20px; cursor: pointer; font-size: 14px; font-weight: bold; width: auto; margin: 0; }
 
@@ -187,15 +187,52 @@
             50% { opacity: 0.4; }
             100% { opacity: 1; }
         }
+
+        /* Motyw świąteczny - padający śnieg */
+        .snow-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 9999;
+        }
+        .snowflake {
+            position: fixed;
+            top: -20px;
+            color: #ffffff;
+            text-shadow: 0 0 6px rgba(180, 220, 255, 0.9);
+            user-select: none;
+            pointer-events: none;
+            animation-name: snowfall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+        body:not(.dark-mode) .snowflake {
+            color: #d8eeff;
+            text-shadow: 0 1px 4px rgba(56, 0, 60, 0.25);
+        }
+        @keyframes snowfall {
+            0% {
+                transform: translate3d(0, -20px, 0) rotate(0deg);
+            }
+            50% {
+                transform: translate3d(var(--sway, 20px), 50vh, 0) rotate(180deg);
+            }
+            100% {
+                transform: translate3d(calc(var(--sway, 20px) * -0.5), 105vh, 0) rotate(360deg);
+            }
+        }
     </style>
 </head>
 <body>
+
+<div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
 
 <div class="container">
     <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">🌙 Ciemny</button>
 
     <div class="header-banner">
-        <h1>🏆 TYPER PREMIER LEAGUE ⚽</h1>
+        <h1>🏆 TYPER PREMIER LEAGUE ❄️⚽</h1>
         <img src="https://i.ibb.co/C57KQHMd/Gemini-Generated-Image-q7hzv3q7hzv3q7hz.png" alt="Logo Typera" class="site-logo">
     </div>
 
@@ -529,6 +566,37 @@
         { id: "M15_10", round: "Kolejka 15", t1: "Hull City", t2: "Tottenham Hotspur", lock: "2026-12-14T21:00:00", realScore: "" }
     ];
 
+    function initSnow() {
+        const snowLayer = document.getElementById('snow-layer');
+        if (!snowLayer) return;
+        snowLayer.innerHTML = "";
+
+        const flakesCount = 42;
+        const symbols = ["❄", "❅", "❆", "•"];
+
+        for (let i = 0; i < flakesCount; i++) {
+            const flake = document.createElement('span');
+            flake.className = 'snowflake';
+            flake.innerText = symbols[i % symbols.length];
+
+            const leftPercent = Math.random() * 100;
+            const durationSec = 7 + Math.random() * 9;
+            const delaySec = -(Math.random() * 12);
+            const sizePx = 11 + Math.random() * 11;
+            const opacityVal = 0.45 + Math.random() * 0.5;
+            const swayPx = (Math.random() > 0.5 ? 1 : -1) * (15 + Math.random() * 25);
+
+            flake.style.left = `${leftPercent}%`;
+            flake.style.fontSize = `${sizePx}px`;
+            flake.style.opacity = opacityVal.toFixed(2);
+            flake.style.animationDuration = `${durationSec.toFixed(2)}s`;
+            flake.style.animationDelay = `${delaySec.toFixed(2)}s`;
+            flake.style.setProperty('--sway', `${swayPx.toFixed(0)}px`);
+
+            snowLayer.appendChild(flake);
+        }
+    }
+
     function determineActiveRoundIndex() {
         const now = new Date();
         for (let i = 0; i < roundsOrder.length; i++) {
@@ -565,6 +633,7 @@
     }
 
     function windowInit() {
+        initSnow();
         applySavedTheme();
         currentRoundIndex = determineActiveRoundIndex();
         
