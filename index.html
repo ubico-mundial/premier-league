@@ -379,7 +379,7 @@
         return `<img src="${logoUrl}" alt="${teamName}" title="${teamName}" class="team-logo" onerror="this.style.display='none'">`;
     }
 
-    const roundsOrder = ["Kolejka 1", "Kolejka 2", "Kolejka 3", "Kolejka 4", "Kolejka 5", "Kolejka 6", "Kolejka 7", "Kolejka 8", "Kolejka 9", "Kolejka 10", "Kolejka 11", "Kolejka 12", "Kolejka 13", "Kolejka 14", "Kolejka 15"];
+    const roundsOrder = ["Kolejka 1", "Kolejka 2", "Kolejka 3", "Kolejka 4", "Kolejka 5", "Kolejka 6", "Kolejka 7", "Kolejka 8", "Kolejka 9", "Kolejka 10", "Kolejka 11", "Kolejka 12", "Kolejka 13", "Kolejka 14", "Kolejka 15", "Kolejka 16", "Kolejka 17"];
     let currentRoundIndex = 0; 
     let localDraftScores = {}; 
     let chatInterval = null;
@@ -563,7 +563,31 @@
         { id: "M15_7", round: "Kolejka 15", t1: "Sunderland", t2: "Nottingham Forest", lock: "2026-12-13T15:00:00", realScore: "" },
         { id: "M15_8", round: "Kolejka 15", t1: "Coventry City", t2: "Aston Villa", lock: "2026-12-13T17:30:00", realScore: "" },
         { id: "M15_9", round: "Kolejka 15", t1: "Crystal Palace", t2: "Manchester United", lock: "2026-12-13T20:00:00", realScore: "" },
-        { id: "M15_10", round: "Kolejka 15", t1: "Hull City", t2: "Tottenham Hotspur", lock: "2026-12-14T21:00:00", realScore: "" }
+        { id: "M15_10", round: "Kolejka 15", t1: "Hull City", t2: "Tottenham Hotspur", lock: "2026-12-14T21:00:00", realScore: "" },
+
+        // KOLEJKA 16
+        { id: "M16_1", round: "Kolejka 16", t1: "Brentford", t2: "Newcastle United", lock: "2026-12-19T13:30:00", realScore: "" },
+        { id: "M16_2", round: "Kolejka 16", t1: "AFC Bournemouth", t2: "Coventry City", lock: "2026-12-19T16:00:00", realScore: "" },
+        { id: "M16_3", round: "Kolejka 16", t1: "Leeds United", t2: "Fulham", lock: "2026-12-19T16:00:00", realScore: "" },
+        { id: "M16_4", round: "Kolejka 16", t1: "Manchester City", t2: "Hull City", lock: "2026-12-19T16:00:00", realScore: "" },
+        { id: "M16_5", round: "Kolejka 16", t1: "Liverpool", t2: "Tottenham Hotspur", lock: "2026-12-19T18:30:00", realScore: "" },
+        { id: "M16_6", round: "Kolejka 16", t1: "Brighton & Hove Albion", t2: "Ipswich Town", lock: "2026-12-20T15:00:00", realScore: "" },
+        { id: "M16_7", round: "Kolejka 16", t1: "Nottingham Forest", t2: "Everton", lock: "2026-12-20T15:00:00", realScore: "" },
+        { id: "M16_8", round: "Kolejka 16", t1: "Sunderland", t2: "Crystal Palace", lock: "2026-12-20T15:00:00", realScore: "" },
+        { id: "M16_9", round: "Kolejka 16", t1: "Arsenal", t2: "Manchester United", lock: "2026-12-20T17:30:00", realScore: "" },
+        { id: "M16_10", round: "Kolejka 16", t1: "Chelsea", t2: "Aston Villa", lock: "2026-12-21T21:00:00", realScore: "" },
+
+        // KOLEJKA 17 (BOXING DAY)
+        { id: "M17_1", round: "Kolejka 17", t1: "Aston Villa", t2: "Leeds United", lock: "2026-12-26T13:30:00", realScore: "" },
+        { id: "M17_2", round: "Kolejka 17", t1: "Everton", t2: "Sunderland", lock: "2026-12-26T16:00:00", realScore: "" },
+        { id: "M17_3", round: "Kolejka 17", t1: "Fulham", t2: "Brighton & Hove Albion", lock: "2026-12-26T16:00:00", realScore: "" },
+        { id: "M17_4", round: "Kolejka 17", t1: "Ipswich Town", t2: "Brentford", lock: "2026-12-26T16:00:00", realScore: "" },
+        { id: "M17_5", round: "Kolejka 17", t1: "Tottenham Hotspur", t2: "AFC Bournemouth", lock: "2026-12-26T16:00:00", realScore: "" },
+        { id: "M17_6", round: "Kolejka 17", t1: "Hull City", t2: "Liverpool", lock: "2026-12-26T18:30:00", realScore: "" },
+        { id: "M17_7", round: "Kolejka 17", t1: "Newcastle United", t2: "Manchester City", lock: "2026-12-26T21:00:00", realScore: "" },
+        { id: "M17_8", round: "Kolejka 17", t1: "Coventry City", t2: "Chelsea", lock: "2026-12-27T15:00:00", realScore: "" },
+        { id: "M17_9", round: "Kolejka 17", t1: "Manchester United", t2: "Nottingham Forest", lock: "2026-12-27T17:30:00", realScore: "" },
+        { id: "M17_10", round: "Kolejka 17", t1: "Crystal Palace", t2: "Arsenal", lock: "2026-12-27T20:00:00", realScore: "" }
     ];
 
     function initSnow() {
