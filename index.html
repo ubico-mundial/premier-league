@@ -379,7 +379,12 @@
         return `<img src="${logoUrl}" alt="${teamName}" title="${teamName}" class="team-logo" onerror="this.style.display='none'">`;
     }
 
-    const roundsOrder = ["Kolejka 1", "Kolejka 2", "Kolejka 3", "Kolejka 4", "Kolejka 5", "Kolejka 6", "Kolejka 7", "Kolejka 8", "Kolejka 9", "Kolejka 10", "Kolejka 11", "Kolejka 12", "Kolejka 13", "Kolejka 14", "Kolejka 15", "Kolejka 16", "Kolejka 17"];
+    const roundsOrder = [
+        "Kolejka 1", "Kolejka 2", "Kolejka 3", "Kolejka 4", "Kolejka 5",
+        "Kolejka 6", "Kolejka 7", "Kolejka 8", "Kolejka 9", "Kolejka 10",
+        "Kolejka 11", "Kolejka 12", "Kolejka 13", "Kolejka 14", "Kolejka 15",
+        "Kolejka 16", "Kolejka 17", "Kolejka 18", "Kolejka 19", "Kolejka 20"
+    ];
     let currentRoundIndex = 0; 
     let localDraftScores = {}; 
     let chatInterval = null;
@@ -587,7 +592,43 @@
         { id: "M17_7", round: "Kolejka 17", t1: "Newcastle United", t2: "Manchester City", lock: "2026-12-26T21:00:00", realScore: "" },
         { id: "M17_8", round: "Kolejka 17", t1: "Coventry City", t2: "Chelsea", lock: "2026-12-27T15:00:00", realScore: "" },
         { id: "M17_9", round: "Kolejka 17", t1: "Manchester United", t2: "Nottingham Forest", lock: "2026-12-27T17:30:00", realScore: "" },
-        { id: "M17_10", round: "Kolejka 17", t1: "Crystal Palace", t2: "Arsenal", lock: "2026-12-27T20:00:00", realScore: "" }
+        { id: "M17_10", round: "Kolejka 17", t1: "Crystal Palace", t2: "Arsenal", lock: "2026-12-27T20:00:00", realScore: "" },
+
+        // KOLEJKA 18
+        { id: "M18_1", round: "Kolejka 18", t1: "Hull City", t2: "Leeds United", lock: "2026-12-29T20:30:00", realScore: "" },
+        { id: "M18_2", round: "Kolejka 18", t1: "Tottenham Hotspur", t2: "Brighton & Hove Albion", lock: "2026-12-29T20:30:00", realScore: "" },
+        { id: "M18_3", round: "Kolejka 18", t1: "Everton", t2: "Manchester City", lock: "2026-12-29T21:15:00", realScore: "" },
+        { id: "M18_4", round: "Kolejka 18", t1: "Coventry City", t2: "Brentford", lock: "2026-12-30T20:30:00", realScore: "" },
+        { id: "M18_5", round: "Kolejka 18", t1: "Crystal Palace", t2: "AFC Bournemouth", lock: "2026-12-30T20:30:00", realScore: "" },
+        { id: "M18_6", round: "Kolejka 18", t1: "Fulham", t2: "Arsenal", lock: "2026-12-30T20:30:00", realScore: "" },
+        { id: "M18_7", round: "Kolejka 18", t1: "Manchester United", t2: "Sunderland", lock: "2026-12-30T20:30:00", realScore: "" },
+        { id: "M18_8", round: "Kolejka 18", t1: "Newcastle United", t2: "Nottingham Forest", lock: "2026-12-30T20:30:00", realScore: "" },
+        { id: "M18_9", round: "Kolejka 18", t1: "Aston Villa", t2: "Liverpool", lock: "2026-12-30T21:15:00", realScore: "" },
+        { id: "M18_10", round: "Kolejka 18", t1: "Ipswich Town", t2: "Chelsea", lock: "2026-12-30T21:15:00", realScore: "" },
+
+        // KOLEJKA 19
+        { id: "M19_1", round: "Kolejka 19", t1: "Leeds United", t2: "Everton", lock: "2027-01-01T21:00:00", realScore: "" },
+        { id: "M19_2", round: "Kolejka 19", t1: "Brighton & Hove Albion", t2: "Manchester United", lock: "2027-01-02T13:30:00", realScore: "" },
+        { id: "M19_3", round: "Kolejka 19", t1: "Arsenal", t2: "Ipswich Town", lock: "2027-01-02T16:00:00", realScore: "" },
+        { id: "M19_4", round: "Kolejka 19", t1: "Brentford", t2: "Crystal Palace", lock: "2027-01-02T16:00:00", realScore: "" },
+        { id: "M19_5", round: "Kolejka 19", t1: "Liverpool", t2: "Coventry City", lock: "2027-01-02T16:00:00", realScore: "" },
+        { id: "M19_6", round: "Kolejka 19", t1: "Nottingham Forest", t2: "Fulham", lock: "2027-01-02T16:00:00", realScore: "" },
+        { id: "M19_7", round: "Kolejka 19", t1: "Sunderland", t2: "Hull City", lock: "2027-01-02T16:00:00", realScore: "" },
+        { id: "M19_8", round: "Kolejka 19", t1: "AFC Bournemouth", t2: "Aston Villa", lock: "2027-01-02T18:30:00", realScore: "" },
+        { id: "M19_9", round: "Kolejka 19", t1: "Chelsea", t2: "Newcastle United", lock: "2027-01-03T15:00:00", realScore: "" },
+        { id: "M19_10", round: "Kolejka 19", t1: "Manchester City", t2: "Tottenham Hotspur", lock: "2027-01-03T17:30:00", realScore: "" },
+
+        // KOLEJKA 20
+        { id: "M20_1", round: "Kolejka 20", t1: "Arsenal", t2: "Brentford", lock: "2027-01-05T20:30:00", realScore: "" },
+        { id: "M20_2", round: "Kolejka 20", t1: "Brighton & Hove Albion", t2: "AFC Bournemouth", lock: "2027-01-05T20:30:00", realScore: "" },
+        { id: "M20_3", round: "Kolejka 20", t1: "Everton", t2: "Aston Villa", lock: "2027-01-05T20:30:00", realScore: "" },
+        { id: "M20_4", round: "Kolejka 20", t1: "Nottingham Forest", t2: "Hull City", lock: "2027-01-05T20:30:00", realScore: "" },
+        { id: "M20_5", round: "Kolejka 20", t1: "Sunderland", t2: "Liverpool", lock: "2027-01-05T21:15:00", realScore: "" },
+        { id: "M20_6", round: "Kolejka 20", t1: "Crystal Palace", t2: "Chelsea", lock: "2027-01-06T20:30:00", realScore: "" },
+        { id: "M20_7", round: "Kolejka 20", t1: "Fulham", t2: "Tottenham Hotspur", lock: "2027-01-06T20:30:00", realScore: "" },
+        { id: "M20_8", round: "Kolejka 20", t1: "Ipswich Town", t2: "Coventry City", lock: "2027-01-06T20:30:00", realScore: "" },
+        { id: "M20_9", round: "Kolejka 20", t1: "Leeds United", t2: "Manchester City", lock: "2027-01-06T21:15:00", realScore: "" },
+        { id: "M20_10", round: "Kolejka 20", t1: "Manchester United", t2: "Newcastle United", lock: "2027-01-07T21:00:00", realScore: "" }
     ];
 
     function initSnow() {
