@@ -188,6 +188,16 @@
             100% { opacity: 1; }
         }
 
+        /* Sylwester / Nowy Rok - fajerwerki */
+        .fireworks-layer {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+        }
+
         /* Motyw świąteczny - padający śnieg */
         .snow-layer {
             position: fixed;
@@ -226,6 +236,7 @@
 </head>
 <body>
 
+<canvas class="fireworks-layer" id="fireworks-layer" aria-hidden="true"></canvas>
 <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
 
 <div class="container">
@@ -662,6 +673,140 @@
         }
     }
 
+    let fireworksRafId = null;
+    let fireworksSpawnTimer = null;
+    let fireworksStopTimer = null;
+
+    function isNewYearFireworksWindow(now = new Date()) {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('fireworks') === '1') return true;
+        if (params.get('fireworks') === '0') return false;
+
+        // Aktywne dzisiaj (31.12.2026) i cały jutrzejszy dzień (01.01.2027) do północy
+        const start = new Date(2026, 11, 31, 18, 0, 0);
+        const end = new Date(2027, 0, 1, 23, 59, 59, 999);
+        return now >= start && now <= end;
+    }
+
+    function stopFireworks() {
+        if (fireworksSpawnTimer) {
+            clearInterval(fireworksSpawnTimer);
+            fireworksSpawnTimer = null;
+        }
+        if (fireworksStopTimer) {
+            clearTimeout(fireworksStopTimer);
+            fireworksStopTimer = null;
+        }
+        if (fireworksRafId) {
+            cancelAnimationFrame(fireworksRafId);
+            fireworksRafId = null;
+        }
+        const canvas = document.getElementById('fireworks-layer');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            canvas.remove();
+        }
+    }
+
+    function initFireworks() {
+        if (!isNewYearFireworksWindow()) return;
+
+        const canvas = document.getElementById('fireworks-layer');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+
+        const resize = () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        };
+        resize();
+        window.addEventListener('resize', resize);
+
+        const colors = ['#00ff87', '#ffd166', '#ff4a4a', '#4cc9f0', '#f72585', '#ffffff'];
+        const particles = [];
+        let acceptingNewBursts = true;
+
+        function spawnBurst() {
+            if (!acceptingNewBursts) return;
+            const x = canvas.width * (0.15 + Math.random() * 0.7);
+            const y = canvas.height * (0.12 + Math.random() * 0.38);
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const count = 28 + Math.floor(Math.random() * 22);
+
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+                const speed = 1.6 + Math.random() * 4.2;
+                particles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    decay: 0.012 + Math.random() * 0.014,
+                    radius: 1.8 + Math.random() * 2.2,
+                    color
+                });
+            }
+        }
+
+        function loop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.045;
+                p.vx *= 0.985;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            if (!acceptingNewBursts && particles.length === 0) {
+                window.removeEventListener('resize', resize);
+                stopFireworks();
+                return;
+            }
+
+            fireworksRafId = requestAnimationFrame(loop);
+        }
+
+        spawnBurst();
+        fireworksSpawnTimer = setInterval(spawnBurst, 900);
+
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('fireworks') !== '1') {
+            const end = new Date(2027, 0, 1, 23, 59, 59, 999);
+            const msUntilEnd = end.getTime() - Date.now();
+            if (msUntilEnd > 0) {
+                fireworksStopTimer = setTimeout(() => {
+                    acceptingNewBursts = false;
+                    if (fireworksSpawnTimer) {
+                        clearInterval(fireworksSpawnTimer);
+                        fireworksSpawnTimer = null;
+                    }
+                }, msUntilEnd);
+            } else {
+                acceptingNewBursts = false;
+            }
+        }
+
+        loop();
+    }
+
     function determineActiveRoundIndex() {
         const now = new Date();
         for (let i = 0; i < roundsOrder.length; i++) {
@@ -699,6 +844,7 @@
 
     function windowInit() {
         initSnow();
+        initFireworks();
         applySavedTheme();
         currentRoundIndex = determineActiveRoundIndex();
         
