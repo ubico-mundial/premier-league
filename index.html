@@ -232,6 +232,63 @@
                 transform: translate3d(calc(var(--sway, 20px) * -0.5), 105vh, 0) rotate(360deg);
             }
         }
+
+        /* Koło losu LOL vs CS */
+        .wheel-wrapper {
+            position: relative;
+            width: 320px;
+            max-width: 100%;
+            margin: 14px auto 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .wheel-pointer {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 28px;
+            color: var(--accent);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            z-index: 5;
+            pointer-events: none;
+        }
+        #wheel-canvas {
+            width: 320px;
+            max-width: 100%;
+            height: auto;
+            border-radius: 50%;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            border: 4px solid var(--accent);
+        }
+        .wheel-result {
+            text-align: center;
+            font-weight: bold;
+            font-size: 15px;
+            margin: 10px 0 6px;
+            min-height: 24px;
+            color: var(--accent);
+        }
+        body:not(.dark-mode) .wheel-result {
+            color: var(--primary);
+        }
+        .wheel-badge-lol {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #0ac8b9;
+            color: #091428;
+            font-weight: 700;
+        }
+        .wheel-badge-cs {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #f59e0b;
+            color: #1f1300;
+            font-weight: 700;
+        }
     </style>
 </head>
 <body>
@@ -318,6 +375,38 @@
                     </thead>
                     <tbody id="leaderboard-body">
                         <tr><td colspan="3">Pobieranie wyników...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card" id="wheel-card">
+            <h2>🎡 Koło Losu 50/50: LOL vs CS</h2>
+            <p style="font-size: 12px; text-align: center; color: #888; margin-top: -2px;">
+                50% League of Legends • 50% Counter-Strike • Historia z ostatnich 10 min (1., 2. i 3. losowanie)
+            </p>
+
+            <div class="wheel-wrapper">
+                <div class="wheel-pointer" aria-hidden="true">▼</div>
+                <canvas id="wheel-canvas" width="320" height="320"></canvas>
+            </div>
+
+            <div id="wheel-result" class="wheel-result">Kliknij „Kręć kołem”, aby wylosować grę.</div>
+            <button id="spin-wheel-btn" onclick="spinGameWheel()">🎡 Kręć kołem (50/50)</button>
+
+            <h3 style="margin-top: 22px;">🕒 Kto co wylosował (ostatnie 10 min)</h3>
+            <div class="table-container">
+                <table id="wheel-history-table">
+                    <thead>
+                        <tr>
+                            <th style="text-align: left; padding-left: 12px;">Gracz</th>
+                            <th>1. losowanie</th>
+                            <th>2. losowanie</th>
+                            <th>3. losowanie</th>
+                        </tr>
+                    </thead>
+                    <tbody id="wheel-history-body">
+                        <tr><td colspan="4">Brak losowań w ostatnich 10 minutach.</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -682,7 +771,7 @@
         if (params.get('fireworks') === '1') return true;
         if (params.get('fireworks') === '0') return false;
 
-        // Aktywne dzisiaj (31.12.2026) i cały jutrzejszy dzień (01.01.2027) do północy
+        // Aktywne od 31.12.2026 18:00:00 do 01.01.2027 23:59:59
         const start = new Date(2026, 11, 31, 18, 0, 0);
         const end = new Date(2027, 0, 1, 23, 59, 59, 999);
         return now >= start && now <= end;
@@ -807,6 +896,236 @@
         loop();
     }
 
+    // Koło losu 50/50: LOL vs CS
+    const WHEEL_SLICES = [
+        {
+            key: "LOL",
+            label: "LOL",
+            color: "#0a323c",
+            accent: "#0ac8b9",
+            callouts: [
+                "FF15 po 3 minucie?",
+                "Baron albo throw!",
+                "Mid diff / jungler gap",
+                "Pentakill na start"
+            ]
+        },
+        {
+            key: "CS",
+            label: "CS",
+            color: "#3b2308",
+            accent: "#f59e0b",
+            callouts: [
+                "Rush B no stop!",
+                "Eco round i deagle",
+                "1v5 clutch albo save",
+                "Fake A, rotacja B"
+            ]
+        }
+    ];
+
+    const WHEEL_STORAGE_KEY = "typerWheelSpins_v1";
+    let wheelAngle = 0;
+    let wheelSpinning = false;
+    let wheelHistoryInterval = null;
+
+    function drawGameWheel(angleRad = wheelAngle) {
+        const canvas = document.getElementById("wheel-canvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const size = canvas.width;
+        const r = size / 2;
+        const sliceAngle = Math.PI; // 50/50
+
+        ctx.clearRect(0, 0, size, size);
+
+        WHEEL_SLICES.forEach((slice, idx) => {
+            const start = angleRad + idx * sliceAngle;
+            const end = start + sliceAngle;
+
+            ctx.beginPath();
+            ctx.moveTo(r, r);
+            ctx.arc(r, r, r - 4, start, end);
+            ctx.closePath();
+            ctx.fillStyle = slice.color;
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = slice.accent;
+            ctx.stroke();
+
+            ctx.save();
+            ctx.translate(r, r);
+            ctx.rotate(start + sliceAngle / 2);
+            ctx.textAlign = "right";
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 28px 'Segoe UI', Arial, sans-serif";
+            ctx.fillText(slice.label, r - 28, 8);
+
+            ctx.fillStyle = slice.accent;
+            ctx.font = "600 12px 'Segoe UI', Arial, sans-serif";
+            const tagline = slice.key === "LOL" ? "Summoner's Rift" : "Dust2 / Mirage";
+            ctx.fillText(tagline, r - 28, 28);
+            ctx.restore();
+        });
+
+        ctx.beginPath();
+        ctx.arc(r, r, 26, 0, Math.PI * 2);
+        ctx.fillStyle = "#38003c";
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#00ff87";
+        ctx.stroke();
+    }
+
+    function getLocalWheelSpins() {
+        try {
+            const raw = JSON.parse(localStorage.getItem(WHEEL_STORAGE_KEY) || "[]");
+            return Array.isArray(raw) ? raw : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function saveLocalWheelSpin(entry) {
+        const current = getLocalWheelSpins();
+        current.push(entry);
+        const cutoff = Date.now() - 10 * 60 * 1000;
+        const trimmed = current.filter(x => Number(x.ts) >= cutoff);
+        localStorage.setItem(WHEEL_STORAGE_KEY, JSON.stringify(trimmed));
+    }
+
+    async function fetchWheelSpins() {
+        const cutoff = Date.now() - 10 * 60 * 1000;
+        let spins = getLocalWheelSpins().filter(x => Number(x.ts) >= cutoff);
+
+        try {
+            const res = await fetch(`${API_URL}?action=getWheelLogs`);
+            if (res.ok) {
+                const remote = await res.json();
+                if (Array.isArray(remote)) {
+                    const merged = [...spins, ...remote].filter(x => Number(x.ts) >= cutoff);
+                    const seen = new Set();
+                    spins = merged.filter(x => {
+                        const id = x.id || `${x.gracz}_${x.ts}_${x.game}`;
+                        if (seen.has(id)) return false;
+                        seen.add(id);
+                        return true;
+                    });
+                }
+            }
+        } catch (e) {}
+
+        renderWheelHistoryTable(spins);
+    }
+
+    function renderWheelHistoryTable(spins) {
+        const tbody = document.getElementById("wheel-history-body");
+        if (!tbody) return;
+
+        const cutoff = Date.now() - 10 * 60 * 1000;
+        const recent = (spins || [])
+            .filter(s => s && s.gracz && Number(s.ts) >= cutoff)
+            .sort((a, b) => Number(a.ts) - Number(b.ts));
+
+        if (recent.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="4">Brak losowań w ostatnich 10 minutach.</td></tr>`;
+            return;
+        }
+
+        const byPlayer = new Map();
+        recent.forEach(s => {
+            if (!byPlayer.has(s.gracz)) byPlayer.set(s.gracz, []);
+            byPlayer.get(s.gracz).push(s);
+        });
+
+        const formatCell = (item) => {
+            if (!item) return "—";
+            const badge = item.game === "LOL"
+                ? `<span class="wheel-badge-lol">LOL</span>`
+                : `<span class="wheel-badge-cs">CS</span>`;
+            const t = new Date(Number(item.ts)).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+            return `${badge} <small style="color:#888;">${t}</small>`;
+        };
+
+        tbody.innerHTML = Array.from(byPlayer.entries())
+            .map(([player, list]) => {
+                const topThree = list.slice(0, 3);
+                return `
+                    <tr>
+                        <td style="text-align:left; padding-left:12px; font-weight:bold;">${player}</td>
+                        <td>${formatCell(topThree[0])}</td>
+                        <td>${formatCell(topThree[1])}</td>
+                        <td>${formatCell(topThree[2])}</td>
+                    </tr>
+                `;
+            })
+            .join("");
+    }
+
+    async function spinGameWheel() {
+        if (wheelSpinning) return;
+        const nick = localStorage.getItem("typerNick") || "Gość";
+        const btn = document.getElementById("spin-wheel-btn");
+        const resultEl = document.getElementById("wheel-result");
+
+        wheelSpinning = true;
+        if (btn) btn.disabled = true;
+
+        const chosenIndex = Math.random() < 0.5 ? 0 : 1;
+        const chosen = WHEEL_SLICES[chosenIndex];
+        const callout = chosen.callouts[Math.floor(Math.random() * chosen.callouts.length)];
+
+        const sliceCenter = chosenIndex * Math.PI + Math.PI / 2;
+        const pointerOffset = -Math.PI / 2;
+        const desiredMod = ((pointerOffset - sliceCenter) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+        const currentMod = ((wheelAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        const deltaMod = ((desiredMod - currentMod) + Math.PI * 2) % (Math.PI * 2);
+        const extraTurns = 5 * Math.PI * 2;
+        const startAngle = wheelAngle;
+        const targetAngle = startAngle + extraTurns + deltaMod;
+
+        const duration = 2600;
+        const t0 = performance.now();
+
+        function animate(now) {
+            const p = Math.min(1, (now - t0) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            wheelAngle = startAngle + (targetAngle - startAngle) * eased;
+            drawGameWheel(wheelAngle);
+
+            if (p < 1) {
+                requestAnimationFrame(animate);
+                return;
+            }
+
+            const entry = {
+                id: `${nick}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                gracz: nick,
+                game: chosen.key,
+                callout,
+                ts: Date.now()
+            };
+
+            saveLocalWheelSpin(entry);
+            if (resultEl) {
+                resultEl.innerHTML = `Wylosowano: <span class="${chosen.key === "LOL" ? "wheel-badge-lol" : "wheel-badge-cs"}">${chosen.label}</span> — <em>„${callout}”</em>`;
+            }
+
+            fetch(API_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "saveWheelSpin", ...entry })
+            }).catch(() => {});
+
+            fetchWheelSpins();
+            wheelSpinning = false;
+            if (btn) btn.disabled = false;
+        }
+
+        requestAnimationFrame(animate);
+    }
+
     function determineActiveRoundIndex() {
         const now = new Date();
         for (let i = 0; i < roundsOrder.length; i++) {
@@ -868,6 +1187,7 @@
         if (confirm("Czy na pewno chcesz zmienić nick / wylogować się?")) {
             localStorage.removeItem('typerNick');
             if (chatInterval) clearInterval(chatInterval);
+            if (wheelHistoryInterval) clearInterval(wheelHistoryInterval);
             location.reload();
         }
     }
@@ -890,6 +1210,11 @@
 
         loadLiveScoresFromAPI();
         setInterval(loadLiveScoresFromAPI, 60000);
+
+        drawGameWheel();
+        fetchWheelSpins();
+        if (wheelHistoryInterval) clearInterval(wheelHistoryInterval);
+        wheelHistoryInterval = setInterval(fetchWheelSpins, 10000);
     }
 
     function syncScoresFromApi(apiMatches) {
